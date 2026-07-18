@@ -1,0 +1,2111 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/15/2025 10:55:09 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HBAM-DEV01"
+  DTS:CreatorName="HBAM\hcbam-jwalters"
+  DTS:DTSID="{3F5FAAF0-CB1B-4AC5-A612-6C7871F9B096}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:DelayValidation="True"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Pinnacle_ManagedCareScheduleMaster"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="26"
+  DTS:VersionGUID="{D15F4AB5-CF9E-44D2-B484-4CABDC349751}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{343FE626-2A2C-4E31-B7E5-FA07E5AD6CF5}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FilePath]+ @[User::FileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Location"
+              DTS:DTSID="{6A5E62CB-774E-4ECA-952E-30362C5B44A7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Client First Name"
+              DTS:DTSID="{C3F234B7-9323-45E1-9CD9-962FB6791EA9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Client Last Name"
+              DTS:DTSID="{942101D8-F792-4A24-A48D-4EAC190C61F6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Patient ID"
+              DTS:DTSID="{65BFF5CD-5E81-41E6-9E8C-EBDCA6C4B135}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Payer"
+              DTS:DTSID="{D8C6CF55-830B-45E5-8A34-536553E91891}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SOC Date"
+              DTS:DTSID="{EB62FA7A-F827-4E5A-BC19-54A91420CC5E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Episode Number"
+              DTS:DTSID="{D7986B06-3970-4B0A-B086-D5CE90C98110}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Episode Start Date"
+              DTS:DTSID="{19B763A1-4AC4-40BE-99AC-4D911C06D30C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Episode End Date"
+              DTS:DTSID="{C99955FE-9B1A-4BDB-9934-EFF71C71928E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Visit Date"
+              DTS:DTSID="{45939A0E-C49A-4163-A39B-5B7D616C582D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Clinician First Name"
+              DTS:DTSID="{7D747BA3-4B4F-4DA7-A2C8-9A25C86CEB1E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Clinician Last Name"
+              DTS:DTSID="{EACDFF9E-3C0E-4798-A0EE-D986C671216E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Discipline"
+              DTS:DTSID="{9E9692CA-68F9-43D6-96DC-83652AAD81F4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Service"
+              DTS:DTSID="{C25E8295-BCE8-4646-AA49-1B245307CD9A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Planned Time"
+              DTS:DTSID="{F036B703-F52C-4756-AC2B-BD987D00F793}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Actual Time"
+              DTS:DTSID="{3EE2C9F3-F2E2-4F29-8863-1C100295FD6E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Schedule Status"
+              DTS:DTSID="{7C3DCF2D-2A4E-49F7-95BB-D0C79AF02139}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="eChart Status"
+              DTS:DTSID="{7DB22689-666A-48B7-B747-783EC4FAA2F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Bill Rate($)"
+              DTS:DTSID="{1F06C2C7-D7A9-4517-9CC0-4BD4F8251BB9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Billed"
+              DTS:DTSID="{71C89256-BD1B-4BB0-9D36-AE0C3B442B4D}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[HBAM-DEV01\HBAM_DEV.HCS.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+      DTS:ObjectName="HBAM-DEV01\HBAM_DEV.HCS.sa">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::InitialCatalog]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Password">@[$Project::Password]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="UserName">@[$Project::UserName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"></DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{1a2b3c4d-0001-4e5f-a6b7-c8d9e0f10001}"
+      DTS:ObjectName="p_FileName"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue"></DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{1a2b3c4d-0002-4e5f-a6b7-c8d9e0f10002}"
+      DTS:ObjectName="p_FilePath"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4BCD1357-FDB4-4C5F-95A1-B8BFF47E0DF6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FileName]"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileName">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D17531B6-A9A6-4083-8A8A-F53139A9A80C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FilePath]"
+      DTS:Namespace="User"
+      DTS:ObjectName="FilePath">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Populate RAW"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{21A55DE1-6E17-45FB-9BC8-59A61FE01134}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate RAW"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Populate RAW\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate RAW\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Populate RAW\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="150"
+                      lineageId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      name="FileName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::FileName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::FileName]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      name="DateInserted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate RAW\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Populate RAW\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate RAW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate RAW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate RAW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate RAW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate RAW\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate RAW\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Location]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Location]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Location]"
+                      name="Location"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Client First Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Client First Name]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Client First Name]"
+                      name="Client First Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Client Last Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Client Last Name]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Client Last Name]"
+                      name="Client Last Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Patient ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Patient ID]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Patient ID]"
+                      name="Patient ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Payer]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Payer]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Payer]"
+                      name="Payer"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[SOC Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SOC Date]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[SOC Date]"
+                      name="SOC Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode Number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Episode Number]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode Number]"
+                      name="Episode Number"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode Start Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Episode Start Date]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode Start Date]"
+                      name="Episode Start Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode End Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Episode End Date]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode End Date]"
+                      name="Episode End Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Visit Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Visit Date]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Visit Date]"
+                      name="Visit Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Clinician First Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Clinician First Name]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Clinician First Name]"
+                      name="Clinician First Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Clinician Last Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Clinician Last Name]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Clinician Last Name]"
+                      name="Clinician Last Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Discipline]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Discipline]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Discipline]"
+                      name="Discipline"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Service]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Service]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Service]"
+                      name="Service"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Planned Time]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Planned Time]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Planned Time]"
+                      name="Planned Time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Actual Time]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Actual Time]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Actual Time]"
+                      name="Actual Time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Schedule Status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Schedule Status]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Schedule Status]"
+                      name="Schedule Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[eChart Status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[eChart Status]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[eChart Status]"
+                      name="eChart Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Bill Rate($)]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Bill Rate($)]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Bill Rate($)]"
+                      name="Bill Rate($)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Billed]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Billed]"
+                      length="500"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Billed]"
+                      name="Billed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Location]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Client First Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Client First Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Client Last Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Client Last Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Patient ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Patient ID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Payer]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Payer" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SOC Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="SOC Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Episode Number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Episode Number" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Episode Start Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Episode Start Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Episode End Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Episode End Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Visit Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Visit Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Clinician First Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Clinician First Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Clinician Last Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Clinician Last Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Discipline]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Discipline" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Service" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Planned Time]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Planned Time" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Actual Time]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Actual Time" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Schedule Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Schedule Status" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[eChart Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="eChart Status" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Bill Rate($)]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Bill Rate($)" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Billed]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Billed" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate RAW\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[raw].[ScheduleMaster]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate RAW\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[HBAM-DEV01\HBAM_DEV.HCS.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[HBAM-DEV01\HBAM_DEV.HCS.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Location]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Location"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Location]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Location]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Client First Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Client First Name"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Client First Name]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Client First Name]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Client Last Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Client Last Name"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Client Last Name]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Client Last Name]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Patient ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Patient ID"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Patient ID]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Patient ID]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Payer]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Payer"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Payer]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Payer]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SOC Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="SOC Date"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SOC Date]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[SOC Date]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Episode Number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Episode Number"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Episode Number]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode Number]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Episode Start Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Episode Start Date"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Episode Start Date]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode Start Date]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Episode End Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Episode End Date"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Episode End Date]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Episode End Date]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Visit Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Visit Date"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Visit Date]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Visit Date]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Clinician First Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Clinician First Name"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Clinician First Name]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Clinician First Name]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Clinician Last Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Clinician Last Name"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Clinician Last Name]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Clinician Last Name]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Discipline]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Discipline"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Discipline]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Discipline]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Service]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Service"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Service]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Service]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Planned Time]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Planned Time"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Planned Time]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Planned Time]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Actual Time]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Actual Time"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Actual Time]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Actual Time]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Schedule Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Schedule Status"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Schedule Status]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Schedule Status]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[eChart Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="eChart Status"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[eChart Status]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[eChart Status]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Bill Rate($)]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Bill Rate($)"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill Rate($)]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Bill Rate($)]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Billed]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Billed"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Billed]"
+                      lineageId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output].Columns[Billed]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FileName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="FileName"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FileName]"
+                      lineageId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output].Columns[FileName]" />
+                    <inputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateInserted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateInserted"
+                      externalMetadataColumnId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateInserted]"
+                      lineageId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Location]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Client First Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Client First Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Client Last Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Client Last Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Patient ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Patient ID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Payer]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Payer" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SOC Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="SOC Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Episode Number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Episode Number" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Episode Start Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Episode Start Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Episode End Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Episode End Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Visit Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Visit Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Clinician First Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Clinician First Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Clinician Last Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Clinician Last Name" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Discipline]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Discipline" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Service" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Planned Time]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Planned Time" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Actual Time]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Actual Time" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Schedule Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Schedule Status" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[eChart Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="eChart Status" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill Rate($)]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Bill Rate($)" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Billed]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Billed" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="FileName" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateInserted]"
+                      dataType="dbTimeStamp"
+                      name="DateInserted" />
+                    <externalMetadataColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RecordID]"
+                      dataType="i4"
+                      name="RecordID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate RAW\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate RAW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate RAW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate RAW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Populate RAW.Paths[Derived Column Output]"
+              endId="Package\Populate RAW\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Populate RAW\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Populate RAW.Paths[Flat File Source Output]"
+              endId="Package\Populate RAW\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\Populate RAW\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{a93c22e5-bba9-4e43-a57b-cf9181e4c8bc}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:DelayValidation="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task 1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{1ec81b4a-fd49-482f-bd9c-00cc677616d4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;EXEC [dbo].[uspManagedCare_Pinnacle]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task 2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0af6cdbb-e443-4f67-9308-f5345b607e34}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;EXEC [dbo].[016uspARDetailDimFacility]&#xA;EXEC [dbo].[017uspARDetailDimPatient]&#xA;EXEC [dbo].[018uspARDetailDimServiceArea]&#xA;EXEC [dbo].[019uspARDetailDimSpecialty]&#xA;EXEC [dbo].[020uspARDetailDimVisitType]&#xA;EXEC [dbo].[021uspARDetailDimPayer]&#xA;EXEC [dbo].[022uspARDetailDimFinancialClass]&#xA;EXEC [dbo].[023uspARDetailDimARStatus]&#xA;EXEC [dbo].[024uspARDetailDimARProvider]&#xA;EXEC [dbo].[025uspARDetailDimARDRG]&#xA;EXEC [dbo].[026uspARDetailDimARAgency]&#xA;EXEC [dbo].[027uspARDetailDimARCPT]&#xA;EXEC [dbo].[028uspARDetailDimAREdit]&#xA;EXEC [dbo].[029uspARDetailDimARDeficiency]&#xA;EXEC [dbo].[030uspARDetailDimARModifier]&#xA;EXEC [dbo].[030buspARDetailDimLocation]&#xA;EXEC [dbo].[030cuspARDetailDimDNFB]&#xA;EXEC [dbo].[030duspARDetailDimDNFBEditOwner]&#xA;EXEC [dbo].[030euspARDetailDimEditStatus]&#xA;EXEC [dbo].[030uspARDetailDimFileNameAsOfDate]&#xA;EXEC [dbo].[030fuspARDetailDimEncounterType]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task 3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{55ba330b-7fdd-49ef-a7ec-0071fa76c99e}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;EXEC [dbo].[031uspLoadARDetailToStgARDetail]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task 4"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{ee13c4ee-b490-40fb-8edc-811851b802b2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 4"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;EXEC [dbo].[071uspStgARDetailtoFactARDetail]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task 5"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{b7f6d19c-1b50-4025-8093-1495e569140c}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 5"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;&#xA;EXEC dbo.[068uspMapARDenialRankings]&#xA;EXEC dbo.[069uspUpdateARDetailWithDenialKey]&#xA;&#xA;EXEC [dbo].[071uspVWCarcMappingOverride]&#xA;&#xA;EXEC [dbo].uspProviderMaterialization &#xA;EXEC [dbo].[uspCurrentPayerMaterialization] &#xA;EXEC [dbo].[uspPrimaryPayerMaterialization]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{2a4a2958-afeb-4f05-92b8-3858eca4d7e2}"
+          DTS:From="Package\Sequence Container\Execute SQL Task 1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Sequence Container\Execute SQL Task 2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{74673695-d0d1-437d-bcef-e00739cf7f8e}"
+          DTS:From="Package\Sequence Container\Execute SQL Task 2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Sequence Container\Execute SQL Task 3" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{1f219b05-bb7d-4fdf-90b6-9d41534e4af6}"
+          DTS:From="Package\Sequence Container\Execute SQL Task 3"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Sequence Container\Execute SQL Task 4" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{0ec84f96-8f1f-49ec-8a88-a0a572e23460}"
+          DTS:From="Package\Sequence Container\Execute SQL Task 4"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\Sequence Container\Execute SQL Task 5" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container 1"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{ae753457-7ed7-444b-9379-6a845f2e2ee6}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:DelayValidation="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container 1">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container 1\Execute SQL Task 1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6f50ca25-8e24-41f8-ab53-35a4155594f8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;exec dbo.uspFactOpenARDenials" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container 1\Execute SQL Task 1 1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6cbb9abe-6984-411a-b9f7-82b933d473a2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 1 1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;EXEC dbo.uspOpenARDenialsCalcs" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container 1\Execute SQL Task 1 1 1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{80ec6db1-890c-4654-8ac4-40d52f0c9584}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 1 1 1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+              SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;exec dbo.uspFactWorkFile" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container 1.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{cd35ac3f-f51f-4972-ae20-5e8fc88f36d9}"
+          DTS:From="Package\Sequence Container 1\Execute SQL Task 1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Sequence Container 1\Execute SQL Task 1 1" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container 1.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{af28f5f6-737e-4a97-9c71-b26fcb187f2f}"
+          DTS:From="Package\Sequence Container 1\Execute SQL Task 1 1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Sequence Container 1\Execute SQL Task 1 1 1" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate RAW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7440BA13-847A-4C7D-889C-CBEE29C0E5B9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate RAW"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F6847ABF-F8DF-4F6F-B332-9142D5789A82}"
+          SQLTask:SqlStatementSource="USE [HCS]&#xA;&#xA;&#xA;TRUNCATE TABLE raw.[ScheduleMaster];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{063E97DF-41A8-4148-B77B-6C49C79D5D97}"
+      DTS:From="Package\Truncate RAW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Populate RAW" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4361509A-56A8-4165-AED4-36200AE20C6A}"
+      DTS:From="Package\Populate RAW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Sequence Container" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{9a02a128-f702-466c-a168-5e17aea4293c}"
+      DTS:From="Package\Sequence Container"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Sequence Container 1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42"
+          Id="Package\Populate RAW"
+          TopLeft="113,156" />
+        <NodeLayout
+          Size="178.666666666667,42"
+          Id="Package\Sequence Container\Execute SQL Task 1"
+          TopLeft="5.5,5.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Sequence Container\Execute SQL Task 2"
+          TopLeft="10,107.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Sequence Container\Execute SQL Task 3"
+          TopLeft="10,209.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Sequence Container\Execute SQL Task 4"
+          TopLeft="10,311.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Sequence Container\Execute SQL Task 5"
+          TopLeft="10,413.5" />
+        <EdgeLayout
+          Id="Package\Sequence Container.PrecedenceConstraints[Constraint]"
+          TopLeft="95,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="95,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container.PrecedenceConstraints[Constraint 2]"
+          TopLeft="95,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container.PrecedenceConstraints[Constraint 3]"
+          TopLeft="95,353.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="190,510.666666666667"
+          Size="190,554"
+          Id="Package\Sequence Container"
+          TopLeft="324,37" />
+        <NodeLayout
+          Size="178.666666666667,42"
+          Id="Package\Sequence Container 1\Execute SQL Task 1"
+          TopLeft="5.50000000000001,5.5" />
+        <NodeLayout
+          Size="178.666666666667,42"
+          Id="Package\Sequence Container 1\Execute SQL Task 1 1"
+          TopLeft="5.50000000000003,107.5" />
+        <NodeLayout
+          Size="178.666666666667,42"
+          Id="Package\Sequence Container 1\Execute SQL Task 1 1 1"
+          TopLeft="5.50000000000003,209.5" />
+        <EdgeLayout
+          Id="Package\Sequence Container 1.PrecedenceConstraints[Constraint]"
+          TopLeft="95,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container 1.PrecedenceConstraints[Constraint 1]"
+          TopLeft="95,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="190,306.666666666667"
+          Size="190,350"
+          Id="Package\Sequence Container 1"
+          TopLeft="325,651" />
+        <NodeLayout
+          Size="150.666666666667,42"
+          Id="Package\Truncate RAW"
+          TopLeft="114,37" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="189,79">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,77"
+              Start="0,0"
+              End="0,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="264,177">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="60,137"
+              Start="0,0"
+              End="52.5,137">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="26,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="26,0"
+                    Point2="30,0"
+                    Point3="30,4" />
+                  <mssgle:LineSegment
+                    End="30,133" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30,133"
+                    Point2="30,137"
+                    Point3="34,137" />
+                  <mssgle:LineSegment
+                    End="52.5,137" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="419.5,591">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Populate RAW">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Populate RAW\OLE DB Destination"
+          TopLeft="927,350" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Populate RAW\Derived Column"
+          TopLeft="379,372" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Populate RAW\Flat File Source"
+          TopLeft="326,91" />
+        <EdgeLayout
+          Id="Package\Populate RAW.Paths[Flat File Source Output]"
+          TopLeft="404,133">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="54,239"
+              Start="0,0"
+              End="54,231.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,115.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,115.5"
+                    Point2="0,119.5"
+                    Point3="4,119.5" />
+                  <mssgle:LineSegment
+                    End="50,119.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="50,119.5"
+                    Point2="54,119.5"
+                    Point3="54,123.5" />
+                  <mssgle:LineSegment
+                    End="54,231.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate RAW.Paths[Derived Column Output]"
+          TopLeft="537,393">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="390,-22"
+              Start="0,0"
+              End="382.5,-22">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="191,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="191,0"
+                    Point2="195,0"
+                    Point3="195,-4" />
+                  <mssgle:LineSegment
+                    End="195,-18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="195,-18"
+                    Point2="195,-22"
+                    Point3="199,-22" />
+                  <mssgle:LineSegment
+                    End="382.5,-22" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate RAW\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

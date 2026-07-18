@@ -1,0 +1,24 @@
+# --- SSIS build output (contains resolved, unencrypted parameter values) ---
+bin/
+obj/
+*.ispac
+
+# --- User/designer state (last-used server names, local settings) ---
+*.dtproj.user
+*.database
+*.suo
+*.user
+.vs/
+
+# --- Secrets / environment ---
+*.env
+*.env.*
+.env
+secrets.json
+
+# --- OS / editor cruft ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
