@@ -1,0 +1,1734 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/31/2018 8:45:54 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WORKSTATION"
+  DTS:CreatorName="ETL Developer"
+  DTS:DelayValidation="True"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{DEC381EA-FAFE-4D28-A621-622FA8C29755}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.0900.40"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="SegmentExceptions"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{98AB5086-7B27-479D-8734-42E6DCFB0ECE}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{CCDDA366-B07C-451D-BCF0-40C458ACEF2B}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::InitialCatalog]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Password">@[$Project::Password]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="UserName">@[$Project::UserName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{789B8ADC-FB9C-4857-A41B-8A1945CD49CD}"
+      DTS:ObjectName="SourceConnectionFlatFile">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FileLocation]+ @[User::FileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IDM Financial Group"
+              DTS:DTSID="{6BD9C033-65C5-4EDA-B87B-44F676BE1277}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Base On Resource Provider"
+              DTS:DTSID="{2E6393A1-746C-4B83-8FC3-AB83A03741B2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Resource ProviderID"
+              DTS:DTSID="{D0DF400F-6A00-4F0B-850C-8E5536572768}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Resource Provider"
+              DTS:DTSID="{2ACDFE1F-1180-4FD9-ABA3-9A9CEA857553}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Base On Rendering Provider"
+              DTS:DTSID="{EE20A066-E7B0-4B11-860F-7ACD7A66317A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Rendering ProviderID"
+              DTS:DTSID="{F3058CC4-8E55-4D5B-A0A5-585D26E37628}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Rendering Provider"
+              DTS:DTSID="{7124EFB9-5170-44C6-BE0D-16FFFAB718F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Base On Facility"
+              DTS:DTSID="{7DAC72E2-5AC9-4DDD-B3F5-D3C077FDDA9A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Facility Description"
+              DTS:DTSID="{1913576C-03BC-44B8-AFFD-53460C242E13}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Base On Procedure Code"
+              DTS:DTSID="{1329030E-6724-49FA-B107-EA5BB1B04CF8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Procedure Code"
+              DTS:DTSID="{CA89E59B-01F7-4F66-B05A-F8BF6E64B20A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Current Segment"
+              DTS:DTSID="{7E9BEB89-354F-48CB-B22D-EB1E2353A601}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="New Segment"
+              DTS:DTSID="{72B1D635-7859-4C82-8A85-96C542074D3F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Percentage Allocation"
+              DTS:DTSID="{5974C71F-6B47-4C36-9A9F-118E6BD2EA50}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Start Date"
+              DTS:DTSID="{ED107F11-8406-499B-BB0A-1A68B970D1C3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="End Date"
+              DTS:DTSID="{EF6791C9-6F18-4E00-874D-5BE213B2D968}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="250"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Notes"
+              DTS:DTSID="{CF223860-3FA0-4C10-BAF5-C9F2930167FD}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Runtime file name of the prepared/converted load file"
+      DTS:DTSID="{E646A6A0-12F0-4967-A303-6B9B20CB9724}"
+      DTS:ObjectName="p_FileName"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Folder/share path containing the runtime load file"
+      DTS:DTSID="{7BE4893A-7758-4450-8508-44A4A84760CB}"
+      DTS:ObjectName="p_FilePath"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4E430DC7-515F-43A6-9A69-2C259D2886B0}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FilePath]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9124B926-D2BC-4724-A59A-A3864FF17FDD}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileName">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Populate the Dim table"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{6D734A58-E1ED-4FC3-9CFA-0BC2E0EB2755}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate the Dim table"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Populate the Dim table\Data Conversion 0 - 0"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion 0 - 0"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input].Columns[Percentage Allocation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Percentage Allocation"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Percentage Allocation]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input].Columns[Start Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Start Date"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Start Date]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input].Columns[End Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="End Date"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[End Date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[Percentage Allocation]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[Percentage Allocation]"
+                      name="Percentage Allocation"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Percentage Allocation]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[Start Date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[Start Date]"
+                      name="Start Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Start Date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[End Date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[End Date]"
+                      name="End Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[End Date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate the Dim table\Date Inserted"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Date Inserted"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate the Dim table\Date Inserted.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Populate the Dim table\Date Inserted.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Output].Columns[DateInserted]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Output].Columns[DateInserted]"
+                      name="DateInserted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Populate the Dim table\Date Inserted.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate the Dim table\Destination - Segment Exceptions"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - Segment Exceptions"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim].[Segment Exceptions]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate the Dim table\Destination - Segment Exceptions.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[IDM Financial Group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IDM Financial Group"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[IDM Financial Group]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[IDM Financial Group]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Base On Resource Provider]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Base On Resource Provider"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Resource Provider]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Resource Provider]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Resource ProviderID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Resource ProviderID"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Resource ProviderID]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Resource ProviderID]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Resource Provider]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Resource Provider"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Resource Provider]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Resource Provider]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Base On Rendering Provider]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Base On Rendering Provider"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Rendering Provider]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Rendering Provider]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Rendering ProviderID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Rendering ProviderID"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Rendering ProviderID]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Rendering ProviderID]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Rendering Provider]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Rendering Provider"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Rendering Provider]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Rendering Provider]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Base On Facility]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Base On Facility"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Facility]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Facility]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Facility Description]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Facility Description"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Facility Description]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Facility Description]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Base On Procedure Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Base On Procedure Code"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Procedure Code]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Procedure Code]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Procedure Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Procedure Code"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Procedure Code]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Procedure Code]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Current Segment]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Current Segment"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Current Segment]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Current Segment]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[New Segment]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="New Segment"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[New Segment]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[New Segment]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Percentage Allocation]"
+                      cachedDataType="numeric"
+                      cachedName="Percentage Allocation"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Percentage Allocation]"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[Percentage Allocation]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Start Date]"
+                      cachedDataType="dbDate"
+                      cachedName="Start Date"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Start Date]"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[Start Date]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[End Date]"
+                      cachedDataType="dbDate"
+                      cachedName="End Date"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[End Date]"
+                      lineageId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[End Date]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[Notes]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="Notes"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Notes]"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Notes]" />
+                    <inputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].Columns[DateInserted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateInserted"
+                      externalMetadataColumnId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[DateInserted]"
+                      lineageId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Output].Columns[DateInserted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[IDM Financial Group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="IDM Financial Group" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Resource Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Resource Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Resource ProviderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Resource ProviderID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Resource Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Resource Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Rendering Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Rendering Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Rendering ProviderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Rendering ProviderID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Rendering Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Rendering Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Facility]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Facility" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Facility Description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Facility Description" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Base On Procedure Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Procedure Code" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Procedure Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Procedure Code" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Current Segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Current Segment" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[New Segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="New Segment" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Percentage Allocation]"
+                      dataType="numeric"
+                      name="Percentage Allocation"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Start Date]"
+                      dataType="dbDate"
+                      name="Start Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[End Date]"
+                      dataType="dbDate"
+                      name="End Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[Notes]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Notes" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input].ExternalColumns[DateInserted]"
+                      dataType="dbDate"
+                      name="DateInserted" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate the Dim table\Destination - Segment Exceptions.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Destination - Segment Exceptions.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Destination - Segment Exceptions.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Destination - Segment Exceptions.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate the Dim table\Source - Segment Exceptions_csv"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source - Segment Exceptions_csv"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionFlatFile]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[IDM Financial Group]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[IDM Financial Group]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[IDM Financial Group]"
+                      name="IDM Financial Group"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Resource Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Resource Provider]"
+                      length="3"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Resource Provider]"
+                      name="Base On Resource Provider"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Resource ProviderID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Resource ProviderID]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Resource ProviderID]"
+                      name="Resource ProviderID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Resource Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Resource Provider]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Resource Provider]"
+                      name="Resource Provider"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Rendering Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Rendering Provider]"
+                      length="3"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Rendering Provider]"
+                      name="Base On Rendering Provider"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Rendering ProviderID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Rendering ProviderID]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Rendering ProviderID]"
+                      name="Rendering ProviderID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Rendering Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Rendering Provider]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Rendering Provider]"
+                      name="Rendering Provider"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Facility]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Facility]"
+                      length="3"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Facility]"
+                      name="Base On Facility"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Facility Description]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Facility Description]"
+                      length="100"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Facility Description]"
+                      name="Facility Description"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Procedure Code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Procedure Code]"
+                      length="3"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Base On Procedure Code]"
+                      name="Base On Procedure Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Procedure Code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Procedure Code]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Procedure Code]"
+                      name="Procedure Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Current Segment]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Current Segment]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Current Segment]"
+                      name="Current Segment"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[New Segment]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[New Segment]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[New Segment]"
+                      name="New Segment"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Percentage Allocation]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Percentage Allocation]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Percentage Allocation]"
+                      name="Percentage Allocation"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Start Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Start Date]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Start Date]"
+                      name="Start Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[End Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[End Date]"
+                      length="50"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[End Date]"
+                      name="End Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Notes]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Notes]"
+                      length="250"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].Columns[Notes]"
+                      name="Notes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[IDM Financial Group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="IDM Financial Group" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Resource Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Resource Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Resource ProviderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Resource ProviderID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Resource Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Resource Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Rendering Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Rendering Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Rendering ProviderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Rendering ProviderID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Rendering Provider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Rendering Provider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Facility]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Facility" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Facility Description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Facility Description" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Base On Procedure Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Base On Procedure Code" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Procedure Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Procedure Code" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Current Segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Current Segment" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[New Segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="New Segment" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Percentage Allocation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Percentage Allocation" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Start Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Start Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[End Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="End Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output].ExternalColumns[Notes]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Notes" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Populate the Dim table.Paths[Data Conversion Output]"
+              endId="Package\Populate the Dim table\Destination - Segment Exceptions.Inputs[Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Populate the Dim table\Data Conversion 0 - 0.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Populate the Dim table.Paths[Derived Column Output]"
+              endId="Package\Populate the Dim table\Data Conversion 0 - 0.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Populate the Dim table\Date Inserted.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Populate the Dim table.Paths[Flat File Source Output]"
+              endId="Package\Populate the Dim table\Date Inserted.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\Populate the Dim table\Source - Segment Exceptions_csv.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Prepare Backup Current Rules"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5FC76CC5-92F9-439D-A233-83D5BB0369B0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Prepare Backup Current Rules"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CCDDA366-B07C-451D-BCF0-40C458ACEF2B}"
+          SQLTask:SqlStatementSource="IF OBJECT_ID('dent.dim.[Segment Exceptions Backup]') IS NOT NULL DROP TABLE [Dent].[dim].[Segment Exceptions Backup]&#xA;&#xA;SELECT [IDM Financial Group]&#xA;      ,[Base On Resource Provider]&#xA;      ,[Resource ProviderID]&#xA;      ,[Resource Provider]&#xA;      ,[Base On Rendering Provider]&#xA;      ,[Rendering ProviderID]&#xA;      ,[Rendering Provider]&#xA;      ,[Base On Facility]&#xA;      ,[Facility Description]&#xA;      ,[Base On Procedure Code]&#xA;      ,[Procedure Code]&#xA;      ,[Current Segment]&#xA;      ,[New Segment]&#xA;      ,[Percentage Allocation]&#xA;      ,[Start Date]&#xA;      ,[End Date]&#xA;      ,[Notes]&#xA;      ,[DateInserted]&#xA;INTO [dim].[Segment Exceptions Backup]&#xA;FROM [dim].[Segment Exceptions]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reload from Backup"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{25379D2C-5613-45E2-AC14-4C2B59897273}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reload from Backup"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CCDDA366-B07C-451D-BCF0-40C458ACEF2B}"
+          SQLTask:SqlStatementSource="INSERT INTO [dim].[Segment Exceptions]&#xA;           ([IDM Financial Group]&#xA;           ,[Base On Resource Provider]&#xA;           ,[Resource ProviderID]&#xA;           ,[Resource Provider]&#xA;           ,[Base On Rendering Provider]&#xA;           ,[Rendering ProviderID]&#xA;           ,[Rendering Provider]&#xA;           ,[Base On Facility]&#xA;           ,[Facility Description]&#xA;           ,[Base On Procedure Code]&#xA;           ,[Procedure Code]&#xA;           ,[Current Segment]&#xA;           ,[New Segment]&#xA;           ,[Percentage Allocation]&#xA;           ,[Start Date]&#xA;           ,[End Date]&#xA;           ,[Notes]&#xA;           ,[DateInserted])&#xA;SELECT [IDM Financial Group]&#xA;      ,[Base On Resource Provider]&#xA;      ,[Resource ProviderID]&#xA;      ,[Resource Provider]&#xA;      ,[Base On Rendering Provider]&#xA;      ,[Rendering ProviderID]&#xA;      ,[Rendering Provider]&#xA;      ,[Base On Facility]&#xA;      ,[Facility Description]&#xA;      ,[Base On Procedure Code]&#xA;      ,[Procedure Code]&#xA;      ,[Current Segment]&#xA;      ,[New Segment]&#xA;      ,[Percentage Allocation]&#xA;      ,[Start Date]&#xA;      ,[End Date]&#xA;      ,[Notes]&#xA;      ,[DateInserted]&#xA;FROM [dim].[Segment Exceptions Backup];&#xA;&#xA;--for logging&#xA;INSERT INTO [reporting].[ETLLogging]&#xA;           ([ClientName]&#xA;           ,[DatabaseName]&#xA;           ,[ScriptName]&#xA;           ,[TableName]&#xA;           ,[TableAction]&#xA;           ,[RecordCount]&#xA;           ,[ActionSeconds]&#xA;           ,[ActionDate])&#xA;     VALUES&#xA;           ('Dent'&#xA;           ,'Dent'&#xA;           ,'SegmentExceptions.dtsx'&#xA;           ,'Segment Exceptions'&#xA;           ,'Restored From Backup'&#xA;           ,(SELECT COUNT(*) FROM [dim].[Segment Exceptions Backup]) --Record Count&#xA;           ,0&#xA;           ,getdate())" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate the dim table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E1975038-A42B-4321-B943-1C1D87093AD9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate the dim table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CCDDA366-B07C-451D-BCF0-40C458ACEF2B}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [dim].[Segment Exceptions];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CF3A7C48-7596-4D5B-81E8-51CD307EBBF0}"
+      DTS:From="Package\Prepare Backup Current Rules"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Truncate the dim table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E2CECFE9-5874-425F-B8CD-E1731B990877}"
+      DTS:From="Package\Truncate the dim table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Populate the Dim table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{CC3729BB-0FCA-4A95-941E-058136E30E43}"
+      DTS:From="Package\Populate the Dim table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Reload from Backup"
+      DTS:Value="1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{9DD671CB-E18F-4E82-B690-4D566F122782}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{A2D3279A-8C9E-4AC4-AC6F-F577A23B1BDD}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Email data pull failure"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{f04dfab1-8c32-4a16-a1e9-0c573b16ab7e}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Email data pull failure"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{CCDDA366-B07C-451D-BCF0-40C458ACEF2B}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="USE msdb &#xA;GO &#xA;&#xA;DECLARE @MESSAGE Varchar(50) = 'Dent Segment Exceptions data load from the source file has failed.' + ' ON ' + CAST(GETDATE() AS VARCHAR(25))&#xA;,@TITLE Varchar(50) = 'Dent Segment Exceptions data load failure.';&#xA;&#xA;EXEC sp_send_dbmail @profile_name='Alert',&#xA;@from_address = 'Alerts@h-bam.com',&#xA;@recipients='Alerts@h-bam.com',&#xA;@subject= @TITLE,&#xA;@body= @MESSAGE" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="187,42"
+          Id="Package\Populate the Dim table"
+          TopLeft="67.5,204.5" />
+        <NodeLayout
+          Size="220,42"
+          Id="Package\Prepare Backup Current Rules"
+          TopLeft="56,33" />
+        <NodeLayout
+          Size="174,42"
+          Id="Package\Reload from Backup"
+          TopLeft="348,202" />
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Truncate the dim table"
+          TopLeft="67,115" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="163,75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="160.5,157">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.5"
+              Start="0,0"
+              End="0,40">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="254.5,224.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="93.5,0"
+              Start="0,0"
+              End="86,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="86,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="27.75865234375,5,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="181,42"
+          Id="Package.EventHandlers[OnError]\Email data pull failure"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\Populate the Dim table">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="238,42"
+          Id="Package\Populate the Dim table\Destination - Segment Exceptions"
+          TopLeft="7.50000000000003,311.5" />
+        <NodeLayout
+          Size="237,42"
+          Id="Package\Populate the Dim table\Source - Segment Exceptions_csv"
+          TopLeft="6.00000000000001,5.5" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Populate the Dim table\Data Conversion 0 - 0"
+          TopLeft="28.5,205.5" />
+        <EdgeLayout
+          Id="Package\Populate the Dim table.Paths[Data Conversion Output]"
+          TopLeft="123,247.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,64"
+              Start="0,0"
+              End="0,56.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,56.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Populate the Dim table\Date Inserted"
+          TopLeft="51,106" />
+        <EdgeLayout
+          Id="Package\Populate the Dim table.Paths[Flat File Source Output]"
+          TopLeft="123.75,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.5"
+              Start="0,0"
+              End="0,51">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate the Dim table.Paths[Derived Column Output]"
+          TopLeft="121.25,148">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.5"
+              Start="0,0"
+              End="0,50">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate the Dim table\Destination - Segment Exceptions">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

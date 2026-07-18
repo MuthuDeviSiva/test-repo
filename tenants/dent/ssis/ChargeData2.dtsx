@@ -1,0 +1,2162 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/3/2018 3:03:58 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WORKSTATION"
+  DTS:CreatorName="ETL Developer"
+  DTS:DelayValidation="True"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{CE3E3BA1-9094-4548-B2C0-F0CA1EC3D8F5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.0900.40"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="ChargeData2"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{9DD156B9-EB8D-4151-9B58-16FBD2BDD541}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{C6C4C432-67A4-40D5-8F7A-8B55A7CECA71}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::InitialCatalog]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Password">@[$Project::Password]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="UserName">@[$Project::UserName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{DAC738F3-DCB7-4FCF-BF9F-344AE1B2B44D}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FileLocation]+ @[User::FileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Id"
+              DTS:DTSID="{15FC3A4C-822F-4879-B747-4DBD76037EE5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Id1"
+              DTS:DTSID="{B3D536F2-7F6A-433D-93DF-7A908B4DBC77}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="encounterID"
+              DTS:DTSID="{2BE27CA2-CD14-48BC-96F9-BF516A27DE21}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PatientId"
+              DTS:DTSID="{0E7B4B98-F7FE-4EF6-84A5-43EBD46ADADC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PatientName"
+              DTS:DTSID="{02CB1C20-87E2-421F-9730-AAAEE4CFF634}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="InvoiceDt"
+              DTS:DTSID="{248C10B5-258A-42EC-B704-D5A7F280F0B7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ServiceDt"
+              DTS:DTSID="{79AB9B8B-219A-4E22-A04E-033ED74D2C83}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="InvFacilityId"
+              DTS:DTSID="{8DD8F321-89DD-4FA7-BA6F-A98D5F0E0C54}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PrimaryInsId"
+              DTS:DTSID="{F7CAE60A-3BDC-4FA8-B8CF-13F91744B94B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SecondaryInsId"
+              DTS:DTSID="{3C006907-8024-4DDB-B267-92B197B13005}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TertiaryInsId"
+              DTS:DTSID="{29B613BF-AC75-412A-9696-4C50749953FF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RendPrUserId"
+              DTS:DTSID="{D8FE301B-335A-40FB-913D-F33B82592B09}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RenderingProvider"
+              DTS:DTSID="{AB17FA1D-0FBD-461F-B2AA-B6A13B907659}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ResourceId"
+              DTS:DTSID="{92DD7E81-6941-4399-8FA6-82063FFEBEE9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Resource"
+              DTS:DTSID="{93930963-F722-43BA-A3CA-07167D906CBE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="InvoiceAmount"
+              DTS:DTSID="{0AC3E05A-C935-40A1-AF6F-8BD9880BA31F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Units"
+              DTS:DTSID="{9EE22397-1146-4D59-B316-EC43B62F2368}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BilledFee"
+              DTS:DTSID="{56D30FD4-1AC2-46B1-9FDE-B828BF6DEA49}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ItemId"
+              DTS:DTSID="{EE3375ED-BC1D-440E-B152-597E937FA6A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PriDiag"
+              DTS:DTSID="{ECE82195-D1FF-4EF1-A87B-F9320758B678}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Mod1"
+              DTS:DTSID="{A2001425-12E0-42FB-892B-E3CE99F4D3C2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Mod2"
+              DTS:DTSID="{A7897987-298B-4B92-A043-FDE9689425A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Mod3"
+              DTS:DTSID="{CE7AA50F-0497-4DFB-AB90-55951449CA9F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Mod4"
+              DTS:DTSID="{BC6A74C5-2E73-4EAF-BBDC-006A59864D8F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NDCCode"
+              DTS:DTSID="{5CBE9C81-FD90-40F3-8BB8-C22B7C791830}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NDCUnits"
+              DTS:DTSID="{3ACF8A26-8128-4AEB-983E-05CBDEBB99A2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Groupid"
+              DTS:DTSID="{E675C8DE-9991-4887-A2F9-9CF7E9860A8C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RefProvId"
+              DTS:DTSID="{E3D58E75-DE09-450C-8CE3-45DB78EC8364}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ReferringProvider"
+              DTS:DTSID="{B82B3561-3403-4E13-B975-B253FCAD60DE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CPTCode"
+              DTS:DTSID="{0572CC64-A332-43A7-B627-56916AE206ED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CPTGroup"
+              DTS:DTSID="{8306E978-6008-4B12-9627-A58FFF7FC81B}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Runtime file name of the prepared/converted load file"
+      DTS:DTSID="{A5B3D8B3-D524-45F8-A938-67718A547DAD}"
+      DTS:ObjectName="p_FileName"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Folder/share path containing the runtime load file"
+      DTS:DTSID="{F6086381-8D98-4824-BD12-32BE13142097}"
+      DTS:ObjectName="p_FilePath"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0319D2BB-7713-4C9F-8A1E-4D57E2BEFA25}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FilePath]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{17DEE1D2-2BC5-4A99-9CEA-45396B07829F}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileName">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Populate load table"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{D0F903B8-C518-40D9-86A1-ACA1D7F3AF1F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate load table"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Populate load table\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate load table\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate load table\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Populate load table\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      name="FileName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::FileName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::FileName]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      name="DateInserted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[CPTGroup_Derived]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[CPTGroup_Derived]"
+                      name="CPTGroup_Derived"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,50,1252)"Ungrouped"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,50,1252)"Ungrouped"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate load table\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Populate load table\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate load table\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[load].[charge_data2]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate load table\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Id"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Id]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Id]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Id1]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Id1"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Id1]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Id1]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[encounterID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="encounterID"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[encounterID]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[encounterID]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PatientId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PatientId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PatientId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PatientName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PatientName"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientName]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PatientName]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InvoiceDt]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="InvoiceDt"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceDt]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvoiceDt]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ServiceDt]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ServiceDt"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ServiceDt]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ServiceDt]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InvFacilityId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="InvFacilityId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvFacilityId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvFacilityId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PrimaryInsId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PrimaryInsId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrimaryInsId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PrimaryInsId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SecondaryInsId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SecondaryInsId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SecondaryInsId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[SecondaryInsId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TertiaryInsId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TertiaryInsId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TertiaryInsId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[TertiaryInsId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RendPrUserId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RendPrUserId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RendPrUserId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RendPrUserId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RenderingProvider]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RenderingProvider"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RenderingProvider]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RenderingProvider]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ResourceId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ResourceId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ResourceId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ResourceId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Resource]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Resource"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Resource]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Resource]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InvoiceAmount]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="InvoiceAmount"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceAmount]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvoiceAmount]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Units]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Units"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Units]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Units]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BilledFee]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="BilledFee"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BilledFee]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[BilledFee]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ItemId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ItemId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ItemId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ItemId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mod1]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Mod1"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod1]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod1]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mod2]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Mod2"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod2]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod2]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mod3]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Mod3"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod3]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod3]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mod4]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Mod4"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod4]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod4]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NDCCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="NDCCode"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NDCCode]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[NDCCode]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NDCUnits]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="NDCUnits"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NDCUnits]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[NDCUnits]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Groupid]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Groupid"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Groupid]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Groupid]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RefProvId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RefProvId"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RefProvId]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RefProvId]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ReferringProvider]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ReferringProvider"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferringProvider]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ReferringProvider]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FileName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="FileName"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FileName]"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateInserted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateInserted"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateInserted]"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PriDiag]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PriDiag"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Code]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PriDiag]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CPTCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CPTCode"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Code1]"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[CPTCode]" />
+                    <inputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CPTGroup_Derived]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CPTGroup_Derived"
+                      externalMetadataColumnId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CPTGroup]"
+                      lineageId="Package\Populate load table\Derived Column.Outputs[Derived Column Output].Columns[CPTGroup_Derived]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Id1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id1" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[encounterID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encounterID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PatientId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PatientName" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceDt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="InvoiceDt" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ServiceDt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ServiceDt" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvFacilityId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="InvFacilityId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrimaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PrimaryInsId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SecondaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SecondaryInsId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TertiaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TertiaryInsId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RendPrUserId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RendPrUserId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RenderingProvider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RenderingProvider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ResourceId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ResourceId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Resource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Resource" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvoiceAmount]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="InvoiceAmount" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Units]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Units" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BilledFee]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="BilledFee" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ItemId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ItemId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Code" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod1" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod2" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod3" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mod4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod4" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NDCCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NDCCode" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NDCUnits]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NDCUnits" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Groupid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Groupid" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RefProvId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RefProvId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferringProvider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ReferringProvider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Code1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Code1" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CPTGroup]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CPTGroup" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="FileName" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateInserted]"
+                      dataType="dbDate"
+                      name="DateInserted" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate load table\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate load table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate load table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate load table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate load table\Source - charge_data2_csv"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source - charge_data2_csv"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate load table\Source - charge_data2_csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Id]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Id]"
+                      name="Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Id1]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Id1]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Id1]"
+                      name="Id1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[encounterID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[encounterID]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[encounterID]"
+                      name="encounterID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PatientId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PatientId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PatientId]"
+                      name="PatientId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PatientName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PatientName]"
+                      length="100"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PatientName]"
+                      name="PatientName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvoiceDt]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[InvoiceDt]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvoiceDt]"
+                      name="InvoiceDt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ServiceDt]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ServiceDt]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ServiceDt]"
+                      name="ServiceDt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvFacilityId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[InvFacilityId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvFacilityId]"
+                      name="InvFacilityId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PrimaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PrimaryInsId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PrimaryInsId]"
+                      name="PrimaryInsId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[SecondaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[SecondaryInsId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[SecondaryInsId]"
+                      name="SecondaryInsId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[TertiaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[TertiaryInsId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[TertiaryInsId]"
+                      name="TertiaryInsId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RendPrUserId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[RendPrUserId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RendPrUserId]"
+                      name="RendPrUserId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RenderingProvider]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[RenderingProvider]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RenderingProvider]"
+                      name="RenderingProvider"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ResourceId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ResourceId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ResourceId]"
+                      name="ResourceId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Resource]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Resource]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Resource]"
+                      name="Resource"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvoiceAmount]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[InvoiceAmount]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[InvoiceAmount]"
+                      name="InvoiceAmount"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Units]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Units]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Units]"
+                      name="Units"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[BilledFee]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[BilledFee]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[BilledFee]"
+                      name="BilledFee"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ItemId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ItemId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ItemId]"
+                      name="ItemId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod1]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod1]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod1]"
+                      name="Mod1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod2]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod2]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod2]"
+                      name="Mod2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod3]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod3]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod3]"
+                      name="Mod3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod4]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod4]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Mod4]"
+                      name="Mod4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[NDCCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[NDCCode]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[NDCCode]"
+                      name="NDCCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[NDCUnits]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[NDCUnits]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[NDCUnits]"
+                      name="NDCUnits"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Groupid]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Groupid]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[Groupid]"
+                      name="Groupid"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RefProvId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[RefProvId]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[RefProvId]"
+                      name="RefProvId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ReferringProvider]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ReferringProvider]"
+                      length="100"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[ReferringProvider]"
+                      name="ReferringProvider"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PriDiag]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PriDiag]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[PriDiag]"
+                      name="PriDiag"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[CPTCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[CPTCode]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[CPTCode]"
+                      name="CPTCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[CPTGroup]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[CPTGroup]"
+                      length="50"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].Columns[CPTGroup]"
+                      name="CPTGroup"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Id1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id1" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[encounterID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encounterID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PatientId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PatientId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PatientName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PatientName" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[InvoiceDt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="InvoiceDt" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ServiceDt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ServiceDt" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[InvFacilityId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="InvFacilityId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PrimaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PrimaryInsId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[SecondaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SecondaryInsId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[TertiaryInsId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TertiaryInsId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[RendPrUserId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RendPrUserId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[RenderingProvider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RenderingProvider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ResourceId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ResourceId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Resource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Resource" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[InvoiceAmount]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="InvoiceAmount" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Units]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Units" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[BilledFee]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="BilledFee" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ItemId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ItemId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod1" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod2" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod3" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Mod4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Mod4" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[NDCCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NDCCode" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[NDCUnits]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NDCUnits" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[Groupid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Groupid" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[RefProvId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RefProvId" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[ReferringProvider]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ReferringProvider" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[PriDiag]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PriDiag" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[CPTCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CPTCode" />
+                    <externalMetadataColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output].ExternalColumns[CPTGroup]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CPTGroup" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Populate load table.Paths[Derived Column Output]"
+              endId="Package\Populate load table\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Populate load table\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Populate load table.Paths[Flat File Source Output]"
+              endId="Package\Populate load table\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\Populate load table\Source - charge_data2_csv.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate load table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Disabled="True"
+      DTS:DTSID="{117F2EE6-146D-4AB5-BBF4-AE92A134DDEC}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate load table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C6C4C432-67A4-40D5-8F7A-8B55A7CECA71}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [load].[charge_data2];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="169,42"
+          Id="Package\Populate load table"
+          TopLeft="20.5,107.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Truncate load table"
+          TopLeft="18.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Populate load table">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Populate load table\Source - charge_data2_csv"
+          TopLeft="30.5,4.5" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Populate load table\Derived Column"
+          TopLeft="55,97" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Populate load table\OLE DB Destination"
+          TopLeft="43,215" />
+        <EdgeLayout
+          Id="Package\Populate load table.Paths[Derived Column Output]"
+          TopLeft="130.25,139">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,76"
+              Start="0,0"
+              End="0,68.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate load table.Paths[Flat File Source Output]"
+          TopLeft="133,46.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.5"
+              Start="0,0"
+              End="0,43">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate load table\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

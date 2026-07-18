@@ -1,0 +1,1319 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/24/2019 12:54:24 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WORKSTATION"
+  DTS:CreatorName="ETL Developer"
+  DTS:DelayValidation="True"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{AC2982A8-D8EF-4D08-A631-985EFFC68E3D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="BudgetIntraMonth"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{6E2F8B45-9A31-47DC-B5E0-D183C4A7F962}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{80C537A8-616F-4B5B-8344-6223358C35C4}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::InitialCatalog]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Password">@[$Project::Password]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="UserName">@[$Project::UserName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{1CE703FA-8BBD-4191-86F9-FBF3A3C00363}"
+      DTS:ObjectName="SourceConnectionFlatFile">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FileLocation]+"\\"+ @[User::FileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Resource"
+              DTS:DTSID="{C989B2B5-FED4-49E9-A4C8-42334EC6650C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Title"
+              DTS:DTSID="{925D2334-24B8-45A2-8654-3EDE04ABDE7D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="eCW ID"
+              DTS:DTSID="{2BB4D476-E31E-4D70-92D1-F12615A740CE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Dept"
+              DTS:DTSID="{F0F9B855-9D91-4C8D-AAC4-EED77B453D54}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Dept #"
+              DTS:DTSID="{FEF83D06-A524-498A-9E6C-EF8774F7BC04}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Facility"
+              DTS:DTSID="{CC55C369-2672-4F25-8785-885412A37FB3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Location #"
+              DTS:DTSID="{2A06FDD4-2F0D-4558-982F-4CA5FBF4C11D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Facility lookup"
+              DTS:DTSID="{05A57697-BB8A-4E84-A8F9-B2634D2D8D42}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Category"
+              DTS:DTSID="{BA39962B-177D-44E7-99A6-B71721BA430B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month"
+              DTS:DTSID="{40EC0F88-F6C5-4F4E-809D-3812C6F4E22C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Patient Visits"
+              DTS:DTSID="{271071F8-A0E6-4632-913F-756511D9A4A2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date"
+              DTS:DTSID="{770C5420-BC8E-42AF-80A8-F4E2E03D8E99}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Runtime file name of the prepared/converted load file"
+      DTS:DTSID="{3C7A1D58-E4B6-4F29-A05D-86B9E2C41F73}"
+      DTS:ObjectName="p_FileName"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Folder/share path containing the runtime load file"
+      DTS:DTSID="{9B54E8C2-07AF-4D61-BE38-24F6A9D0C815}"
+      DTS:ObjectName="p_FilePath"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DF6EE9BE-B91C-4274-BF38-9324CF98BD66}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FilePath]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E29490B7-CD45-4E60-AC4B-619FA7BB8E22}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileName">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\move data to Dim Operational Budget"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CA8678F2-A21F-475B-A570-1333D5150563}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="move data to Dim Operational Budget"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{80C537A8-616F-4B5B-8344-6223358C35C4}"
+          SQLTask:SqlStatementSource="--make sure we dont load the same data twice&#xA;DELETE FROM [dim].[Operational Budget]&#xA;WHERE &#xA;&#x9;(&#xA;&#x9;[Month] IN (&#xA;&#x9;&#x9;&#x9;&#x9;SELECT DISTINCT MONTH([Date]) &#xA;&#x9;&#x9;&#x9;&#x9;FROM [fact].[BudgetIntraMonth] &#xA;&#x9;&#x9;&#x9;&#x9;WHERE [DateInserted] = cast(getdate() as date)&#xA;&#x9;&#x9;&#x9;&#x9;)&#xA;&#x9;AND &#xA;&#x9;[Year] IN (&#xA;&#x9;&#x9;&#x9;  SELECT DISTINCT YEAR([Date]) &#xA;&#x9;&#x9;&#x9;  FROM [fact].[BudgetIntraMonth] &#xA;&#x9;&#x9;&#x9;  WHERE [DateInserted] = cast(getdate() as date)&#xA;&#x9;&#x9;&#x9;  )&#xA;&#x9;)&#xA;--insert new data&#xA;INSERT INTO [dim].[Operational Budget]&#xA;           ([Resource]&#xA;           ,[Title]&#xA;           ,[eCW ID]&#xA;           ,[Dept]&#xA;           ,[Dept #]&#xA;           ,[Facility]&#xA;           ,[Location #]&#xA;           ,[Facility lookup]&#xA;           ,[Category]&#xA;           ,[Month]&#xA;           ,[Year]&#xA;           ,[Volume])&#xA;&#xA;SELECT [Resource]&#xA;      ,[Title]&#xA;      ,[eCW ID]&#xA;      ,[Dept]&#xA;      ,[Dept #]&#xA;      ,[Facility]&#xA;      ,[Location #]&#xA;      ,[Facility lookup]&#xA;      ,[Category]&#xA;      ,MONTH([Date]) [Month]&#xA;      ,YEAR([Date]) [Year]&#xA;      ,[Patient Visits] [Volume]&#xA;  FROM [fact].[BudgetIntraMonth]&#xA;  WHERE [DateInserted] = cast(getdate() as date)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\move to stg and prod table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{44F7A4E9-892D-43FC-A35E-B84C295BD140}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="move to stg and prod table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{80C537A8-616F-4B5B-8344-6223358C35C4}"
+          SQLTask:SqlStatementSource="BEGIN TRY&#xA;&#xA;&#x9;DECLARE @ScriptName nvarchar(50) = 'BudgetIntraMonth.dtsx' --Adjust to the actual name of this script&#xA;&#x9;,@Database varchar(50) = 'Dent' --Adjust to the client database name&#xA;&#x9;,@ClientName nvarchar(100) = 'Dent' --Adjust to the name of the client&#xA;&#x9;,@MailRecipients varchar(MAX) = 'Alerts@h-bam.com;'&#xA;&#x9;,@MailSubject nvarchar(255) &#xA;&#x9;,@MailProfileName sysname = 'Alert'&#xA;&#x9;,@ErrorNumber int &#xA;&#x9;,@ErrorMessage nvarchar(2048) &#xA;&#x9;,@ErrorSeverity int&#xA;&#x9;,@ErrorState int&#xA;&#x9;,@ErrorLine int &#xA;&#x9;DECLARE @TempTable table ([action] varchar(100),[table] varchar(255))&#xA;&#x9;DECLARE @starttime time = GETDATE()&#xA;&#x9;SET @MailSubject = N'FAILED: ' + @ClientName +' ' + @ScriptName + ''&#xA;&#xA;-- setup the date to use for the new file&#xA;--table doesnt exist&#xA;IF OBJECT_ID('tempdb..#Mnths') IS NOT NULL &#xA;BEGIN&#xA;Drop table #Mnths&#xA;END&#xA;--set year variable from date data was inserted&#xA;DECLARE @YR varchar(4) &#xA;SELECT @YR = CAST(YEAR([DateInserted]) AS VARCHAR(5)) FROM [load].[BudgetIntraMonth] GROUP BY [DateInserted]&#xA;-- setup all teh dates in a temp table&#xA;SELECT CONCAT('01-01-',@YR) [Date], 'January' [MonthName]&#xA;INTO #Mnths&#xA;UNION ALL&#xA;SELECT CONCAT('02-01-',@YR) [Date], 'February' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('03-01-',@YR) [Date], 'March' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('04-01-',@YR) [Date], 'April' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('05-01-',@YR) [Date], 'May' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('06-01-',@YR) [Date], 'June' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('07-01-',@YR) [Date], 'July' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('08-01-',@YR) [Date], 'August' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('09-01-',@YR) [Date], 'September' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('10-01-',@YR) [Date], 'October' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('11-01-',@YR) [Date], 'November' [MonthName]&#xA;UNION ALL&#xA;SELECT CONCAT('12-01-',@YR) [Date], 'December' [MonthName]&#xA;&#xA;-- clear the table for the new file&#xA;TRUNCATE TABLE [stg].[BudgetIntraMonth];&#xA;&#xA;--insert the new file, casting the data to the correct type&#xA;INSERT INTO [stg].[BudgetIntraMonth]&#xA;           ([Resource]&#xA;           ,[Title]&#xA;           ,[eCW ID]&#xA;           ,[Dept]&#xA;           ,[Dept #]&#xA;           ,[Facility]&#xA;           ,[Location #]&#xA;           ,[Facility lookup]&#xA;           ,[Category]&#xA;           ,[Month]&#xA;           ,[Patient Visits]&#xA;           ,[Date]&#xA;           ,[FileName]&#xA;           ,[DateInserted])&#xA;SELECT [Resource]&#xA;      ,CAST([Title] AS VARCHAR(50))  [Title]&#xA;      ,CAST([eCW ID] AS VARCHAR(25)) [eCW ID]&#xA;      ,CAST([Dept] AS VARCHAR(100)) [Dept]&#xA;      ,CAST(RIGHT(CONCAT('0',[Dept #]),2) AS VARCHAR(2)) [Dept #]&#xA;      ,CAST([Facility] AS VARCHAR(100)) [Facility]&#xA;      ,CAST(RIGHT(CONCAT('0',[Location #]),2) AS VARCHAR(2)) [Location #]&#xA;      ,CAST([Facility lookup] AS VARCHAR(50)) [Facility lookup]&#xA;      ,CAST([Category] AS VARCHAR(50)) [Category]&#xA;      ,CAST([Month] AS VARCHAR(50)) [Month]&#xA;      ,REPLACE([Patient Visits],'E-','')&#xA;      ,CAST(B.[Date] AS DATE) [Date]&#xA;      ,[FileName]&#xA;      ,[DateInserted]&#xA;  FROM [load].[BudgetIntraMonth] A&#xA;  INNER JOIN #Mnths B ON &#xA;  A.[Month] = B.[MonthName]&#xA;&#xA;--make sure we dont load the same file twice&#xA;DELETE FROM [fact].[BudgetIntraMonth] WHERE [FileName] = (SELECT DISTINCT [FileName] FROM [stg].[BudgetIntraMonth]);&#xA;&#xA;--insert the new file into the fact table&#xA;INSERT INTO [fact].[BudgetIntraMonth]&#xA;           ([Resource]&#xA;           ,[Title]&#xA;           ,[eCW ID]&#xA;           ,[Dept]&#xA;           ,[Dept #]&#xA;           ,[Facility]&#xA;           ,[Location #]&#xA;           ,[Facility lookup]&#xA;           ,[Category]&#xA;           ,[Month]&#xA;           ,[Patient Visits]&#xA;           ,[Date]&#xA;           ,[FileName]&#xA;           ,[DateInserted])&#xA;&#xA;SELECT [Resource]&#xA;      ,[Title]&#xA;      ,[eCW ID]&#xA;      ,[Dept]&#xA;      ,[Dept #]&#xA;      ,[Facility]&#xA;      ,[Location #]&#xA;      ,[Facility lookup]&#xA;      ,[Category]&#xA;      ,[Month]&#xA;      ,[Patient Visits]&#xA;      ,[Date]&#xA;      ,[FileName]&#xA;      ,getdate() [DateInserted]&#xA;  FROM [stg].[BudgetIntraMonth]&#xA;&#xA;END TRY&#xA;&#xA;BEGIN CATCH&#xA;&#xA;--collect the errors&#xA;SELECT&#xA;&#x9;@ErrorNumber = ERROR_NUMBER()&#xA;&#x9;,@ErrorMessage = ERROR_MESSAGE()&#xA;&#x9;,@ErrorSeverity = ERROR_SEVERITY()&#xA;&#x9;,@ErrorState = ERROR_STATE()&#xA;&#x9;,@ErrorLine = ERROR_LINE()&#xA;&#xA;--email the error&#xA;EXEC msdb.dbo.sp_send_dbmail &#xA;&#x9;@profile_name = @MailProfileName,&#xA;&#x9;@recipients = @MailRecipients,&#xA;&#x9;@subject = @MailSubject,&#xA;&#x9;@body = @ErrorMessage&#xA;&#xA;-- populate error table --&#xA;INSERT INTO reporting.ETLErrors&#xA;&#x9;(&#xA;&#x9;ClientName&#xA;&#x9;,ErrorNumber&#xA;&#x9;,ErrorMessage&#xA;&#x9;,ErrorSeverity&#xA;&#x9;,ErrorState&#xA;&#x9;,ErrorLine&#xA;&#x9;,ScriptName&#xA;&#x9;)&#xA;VALUES&#xA;&#x9;(&#xA;&#x9;@ClientName &#xA;&#x9;,@ErrorNumber &#xA;&#x9;,@ErrorMessage &#xA;&#x9;,@ErrorSeverity &#xA;&#x9;,@ErrorState &#xA;&#x9;,@ErrorLine&#xA;&#x9;,@ScriptName&#xA;&#x9;)&#xA;&#xA;END CATCH&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Populate Load table"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{56EDAE5E-AA92-401D-8A47-9542F39FBAD7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Populate Load table"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Populate Load table\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Populate Load table\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Populate Load table\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="500"
+                      lineageId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      name="FileName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,500,1252)@[User::FileName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,500,1252)@[User::FileName]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      name="DateInserted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Populate Load table\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Populate Load table\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Load table\Destination - BudgetIntraMonth"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - BudgetIntraMonth"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[load].[BudgetIntraMonth]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Load table\Destination - BudgetIntraMonth.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Resource]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Resource"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Resource]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Resource]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Title]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Title"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Title]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Title]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[eCW ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="eCW ID"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[eCW ID]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[eCW ID]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Dept]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Dept"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Dept]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Dept]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Dept #]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Dept #"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Dept #]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Dept #]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Facility]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Facility"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Facility]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Facility]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Location #]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Location #"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Location #]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Location #]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Facility lookup]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Facility lookup"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Facility lookup]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Facility lookup]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Category]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Category"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Category]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Category]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Month]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Month"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Month]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Month]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Patient Visits]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Patient Visits"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Patient Visits]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Patient Visits]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="Date"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Date]"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Date]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[FileName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="FileName"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[FileName]"
+                      lineageId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]" />
+                    <inputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].Columns[DateInserted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateInserted"
+                      externalMetadataColumnId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[DateInserted]"
+                      lineageId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Resource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Resource" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Title]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Title" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[eCW ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="eCW ID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Dept]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Dept" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Dept #]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Dept #" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Facility]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Facility" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Location #]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Location #" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Facility lookup]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Facility lookup" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Patient Visits]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Patient Visits" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[RecordID]"
+                      dataType="i4"
+                      name="RecordID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="FileName" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input].ExternalColumns[DateInserted]"
+                      dataType="dbDate"
+                      name="DateInserted" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Populate Load table\Destination - BudgetIntraMonth.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Load table\Destination - BudgetIntraMonth.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Load table\Destination - BudgetIntraMonth.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Load table\Destination - BudgetIntraMonth.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Populate Load table\Source - BudgetIntraMonth_csv"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source - BudgetIntraMonth_csv"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionFlatFile]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Resource]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Resource]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Resource]"
+                      name="Resource"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Title]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Title]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Title]"
+                      name="Title"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[eCW ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[eCW ID]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[eCW ID]"
+                      name="eCW ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Dept]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Dept]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Dept]"
+                      name="Dept"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Dept #]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Dept #]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Dept #]"
+                      name="Dept #"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Facility]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Facility]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Facility]"
+                      name="Facility"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Location #]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Location #]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Location #]"
+                      name="Location #"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Facility lookup]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Facility lookup]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Facility lookup]"
+                      name="Facility lookup"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Category]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Category]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Category]"
+                      name="Category"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Month]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Patient Visits]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Patient Visits]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Patient Visits]"
+                      name="Patient Visits"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Date]"
+                      length="500"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Resource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Resource" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Title]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Title" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[eCW ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="eCW ID" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Dept]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Dept" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Dept #]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Dept #" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Facility]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Facility" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Location #]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Location #" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Facility lookup]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Facility lookup" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Patient Visits]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Patient Visits" />
+                    <externalMetadataColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output].ExternalColumns[Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="Date" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Populate Load table.Paths[Derived Column Output]"
+              endId="Package\Populate Load table\Destination - BudgetIntraMonth.Inputs[Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Populate Load table\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Populate Load table.Paths[Flat File Source Output]"
+              endId="Package\Populate Load table\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\Populate Load table\Source - BudgetIntraMonth_csv.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate load table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{028BFAED-F543-4774-AA52-D8B996F86C74}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate load table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{80C537A8-616F-4B5B-8344-6223358C35C4}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [load].[BudgetIntraMonth];&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{83E2DBEF-7A09-40B3-9F7B-62FAF2166171}"
+      DTS:From="Package\Populate Load table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\move to stg and prod table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{80D9FA26-A683-4EA8-A74E-6DA0F5A8025F}"
+      DTS:From="Package\move to stg and prod table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\move data to Dim Operational Budget" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1B96E777-3F7F-4044-A74C-3674A4EE55BD\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1B96E777-3F7F-4044-A74C-3674A4EE55BD}"
+      DTS:From="Package\Truncate load table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1B96E777-3F7F-4044-A74C-3674A4EE55BD}"
+      DTS:To="Package\Populate Load table" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="257,42"
+          Id="Package\move data to Dim Operational Budget"
+          TopLeft="10,365" />
+        <NodeLayout
+          Size="207,42"
+          Id="Package\move to stg and prod table"
+          TopLeft="22,248" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Populate Load table"
+          TopLeft="43.5,136.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Truncate load table"
+          TopLeft="41.5,18.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="127.5,178.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69.5"
+              Start="0,0"
+              End="0,62">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,62" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="125.5,290">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13,75"
+              Start="0,0"
+              End="13,67.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.5"
+                    Point2="0,37.5"
+                    Point3="4,37.5" />
+                  <mssgle:LineSegment
+                    End="9,37.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9,37.5"
+                    Point2="13,37.5"
+                    Point3="13,41.5" />
+                  <mssgle:LineSegment
+                    End="13,67.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{1B96E777-3F7F-4044-A74C-3674A4EE55BD\}]"
+          TopLeft="128,60.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,76"
+              Start="0,0"
+              End="0,68.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Populate Load table">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="228,42"
+          Id="Package\Populate Load table\Source - BudgetIntraMonth_csv"
+          TopLeft="49.5,16.5" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Populate Load table\Derived Column"
+          TopLeft="88,149" />
+        <NodeLayout
+          Size="228,42"
+          Id="Package\Populate Load table\Destination - BudgetIntraMonth"
+          TopLeft="54,282.5" />
+        <EdgeLayout
+          Id="Package\Populate Load table.Paths[Flat File Source Output]"
+          TopLeft="164.25,58.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,90.5"
+              Start="0,0"
+              End="0,83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Populate Load table.Paths[Derived Column Output]"
+          TopLeft="166.5,191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,91.5"
+              Start="0,0"
+              End="0,84">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,84" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Populate Load table\Destination - BudgetIntraMonth">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

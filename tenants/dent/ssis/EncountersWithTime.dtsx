@@ -1,0 +1,2016 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/9/2018 1:49:15 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WORKSTATION"
+  DTS:CreatorName="ETL Developer"
+  DTS:DelayValidation="True"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{A2375754-6B57-4376-963A-36DA976D6952}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="EncountersWithTime"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{1ED8D80C-F0C1-4C41-9F5A-270E45E0BA0A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{74CDFAEA-123F-40B3-8969-B24E352BE484}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::InitialCatalog]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Password">@[$Project::Password]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="UserName">@[$Project::UserName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{560756BD-D556-431C-A2B8-E299D9190053}"
+      DTS:ObjectName="SourceConnectionFlatFile">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::FileLocation]+ @[User::FileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="encounterID"
+              DTS:DTSID="{76A6AC0E-CDE8-4966-8813-36EB4B131FB4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="patientID"
+              DTS:DTSID="{614F0543-6D01-4D7E-B0C2-51F77758B281}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="doctorID"
+              DTS:DTSID="{73261A24-EC62-408C-B2D5-FFB43DF16A87}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="date"
+              DTS:DTSID="{EFBCA11B-C02A-40D8-8A11-18E178BDAC45}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="startTime"
+              DTS:DTSID="{DFFA6D85-AF95-41A0-A1C6-32F49A9452F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="endTime"
+              DTS:DTSID="{D6C5AF33-8B4A-4261-9077-B59AAAFD0A7F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="encLock"
+              DTS:DTSID="{5272A2FD-BDE7-480B-9B29-6C19E586E4CF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrivedTime"
+              DTS:DTSID="{DF309B1E-3E42-40EE-8EAA-B6D4A445F418}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="timeIn"
+              DTS:DTSID="{62A32F46-E377-4A60-8EC3-D5BFE318F0C8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="timeOut"
+              DTS:DTSID="{C5DB96B8-1C20-4467-A40C-F9FAF35DFA06}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="depTime"
+              DTS:DTSID="{94E9DF8C-EEAF-4989-B6EC-1C619435C7B1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dateIn"
+              DTS:DTSID="{6EAAC942-DB59-49D3-97A8-677032CE77E6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dateOut"
+              DTS:DTSID="{3699C2D9-18B8-4E81-9EDA-F5C86B08AA8E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="notesDoneTime"
+              DTS:DTSID="{987A403C-2F37-4BCC-AF6D-F6CCABEBE12E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="VisitType"
+              DTS:DTSID="{B2D6D51C-B2ED-48CB-9F53-DA8EAA893A97}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="STATUS"
+              DTS:DTSID="{76AADAD7-A6F4-4EF1-BCCB-97E0FCB38924}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="deleteFlag"
+              DTS:DTSID="{65E1DB3E-EE9F-4C76-BA9A-C79BD1305EAB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="encType"
+              DTS:DTSID="{28FC4320-A1C8-44EB-B915-07C4B6BF0148}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="facilityId"
+              DTS:DTSID="{78312A00-EBCC-40F2-8FCE-9385C0B7920B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="POS"
+              DTS:DTSID="{64AAADEA-DD0E-4084-8646-BAA7C4424AC2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ClaimReq"
+              DTS:DTSID="{5D10460D-F106-433D-AF43-2309CF1135B0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="VisitTypeOverriden"
+              DTS:DTSID="{4137524A-D0F4-47B4-9263-6BB05CBE06C9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ResourceId"
+              DTS:DTSID="{025C6F96-77BA-4499-AA86-B8588B008BBE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="visittypeid"
+              DTS:DTSID="{D5B2B3E1-3ED8-457A-B90E-37504ABEF8D3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="visitstscodeid"
+              DTS:DTSID="{515228FF-F3EE-4D25-8463-017C42982F53}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="modifiedDate"
+              DTS:DTSID="{D2E17C8E-09BC-4FBC-AB1E-372BDC4B3D30}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Runtime file name of the prepared/converted load file"
+      DTS:DTSID="{04030977-3FB6-48EA-B650-B77EB01AC9C9}"
+      DTS:ObjectName="p_FileName"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Folder/share path containing the runtime load file"
+      DTS:DTSID="{A90BC6E7-F17D-48C2-AA41-A24AB685F61C}"
+      DTS:ObjectName="p_FilePath"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FB57DA0F-332B-43E4-961C-4B8476319F5A}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FilePath]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{575F0F7B-DB1D-4D5A-8FAA-2F7FF65B0004}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::p_FileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileName">
+      <DTS:VariableValue
+        DTS:DataType="8"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Insert new into EKey"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C4D8DE2F-D86D-488C-A21D-39BDAB3CF703}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insert new into EKey"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{74CDFAEA-123F-40B3-8969-B24E352BE484}"
+          SQLTask:SqlStatementSource="INSERT INTO [dim].[EKey] ([encounterID])&#xA;SELECT DISTINCT [encounterID] FROM [fact].[Encounters] E&#xA;WHERE E.[encounterID] NOT IN (SELECT [encounterID] FROM [dim].[EKey])" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\populate the fact table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{334C2E17-743D-4A05-95F7-252D13B71911}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="populate the fact table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{74CDFAEA-123F-40B3-8969-B24E352BE484}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [fact].[Encounters];&#xA;&#xA;INSERT INTO [fact].[Encounters]&#xA;           ([encounterID]&#xA;           ,[patientID]&#xA;           ,[doctorID]&#xA;           ,[encLock]&#xA;           ,[VisitType]&#xA;           ,[STATUS]&#xA;           ,[deleteFlag]&#xA;           ,[encType]&#xA;           ,[facilityId]&#xA;           ,[POS]&#xA;           ,[ClaimReq]&#xA;           ,[VisitTypeOverriden]&#xA;           ,[ResourceId]&#xA;           ,[visittypeid]&#xA;           ,[visitstscodeid]&#xA;           ,[date]&#xA;           ,[startTime]&#xA;           ,[endTime]&#xA;           ,[arrivedTime]&#xA;           ,[timeIn]&#xA;           ,[timeOut]&#xA;           ,[depTime]&#xA;           ,[dateIn]&#xA;           ,[dateOut]&#xA;           ,[notesDoneTime]&#xA;           ,[Notes Start Date]&#xA;           ,[Notes Start Time]&#xA;           ,[Notes End Date]&#xA;           ,[Notes End Time]&#xA;&#x9;,[VisitComplete],[modifiedDate])&#xA;&#x9;&#xA;SELECT CAST(A.[encounterID] AS INT) [encounterID]&#xA;      ,CAST([patientID] AS INT) [patientID]&#xA;      ,CAST([doctorID] AS INT) [doctorID]&#xA;      ,CAST([encLock] AS INT) [encLock]&#xA;      ,CAST([VisitType] AS VARCHAR(50)) [VisitType]&#xA;      ,CAST([STATUS] AS VARCHAR(50)) [STATUS]&#xA;      ,CAST([deleteFlag] AS INT) [deleteFlag]&#xA;      ,CAST([encType] AS INT) [encType]&#xA;      ,CAST([facilityId] AS INT) [facilityId]&#xA;      ,CAST([POS] AS INT) [POS]&#xA;      ,CAST([ClaimReq] AS INT) [ClaimReq]&#xA;      ,CAST([VisitTypeOverriden] AS VARCHAR(50)) [VisitTypeOverriden]&#xA;      ,CAST([ResourceId] AS INT) [ResourceId]&#xA;      ,CAST([visittypeid] AS INT) [visittypeid]&#xA;      ,CAST([visitstscodeid] AS INT) [visitstscodeid]&#xA;&#x9;  ,A.[date]&#xA;      ,[startTime]&#xA;      ,[endTime]&#xA;&#x9;  ,[arrivedTime]&#xA;      ,[timeIn]&#xA;      ,[timeOut]&#xA;      ,[depTime]&#xA;      ,CAST([dateIn] AS DATE) [dateIn]&#xA;      ,CAST([dateOut] AS DATE) [dateOut]&#xA;      ,[notesDoneTime]&#xA;&#x9;  ,B.[Date] [Notes Start Date]&#xA;&#x9;  ,B.[time] [Notes Start Time]&#xA;&#x9;  ,C.[Date] [Notes End Date]&#xA;&#x9;  ,C.[time] [Notes End Time]&#xA;&#x9;,CASE WHEN [dateOut] &lt;&gt; '0002-12-31' OR  [dateOut]&lt;&gt; '0002-12-31' OR [timeIn]&lt;&gt;'00:00:00' OR [timeOut]&lt;&gt;'00:00:00' THEN 'Y' ELSE 'N' END&#xA;&#x9;,A.[modifiedDate]&#xA;  FROM [load].[encounters_with_time] A --286991&#xA;  LEFT JOIN  &#xA;  ( &#xA;  SELECT [encounterID], [Date], [time]&#xA;  FROM [load].[enc_status_log]&#xA;  WHERE actionFlag = 0&#xA;  ) B ON&#xA;  A.[encounterID] = B.[encounterId]&#xA;&#xA;  LEFT JOIN  &#xA;  ( &#xA;  SELECT [encounterID], [Date], [time]&#xA;  FROM [load].[enc_status_log]&#xA;  WHERE actionFlag = 4&#xA;  ) C ON&#xA;  A.[encounterID] = C.[encounterId]&#xA;WHERE A.[date] &gt; CAST(CONCAT(YEAR(dateadd(year,-2, getdate())),'-01','-01') AS DATE)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\populate the load table"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{2ECDA49C-4C57-438B-8E6C-60051AA00D7A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="populate the load table"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\populate the load table\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\populate the load table\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\populate the load table\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\populate the load table\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\populate the load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\populate the load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]"
+                      name="FileName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::FileName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::FileName]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\populate the load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]"
+                      name="DateInserted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\populate the load table\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\populate the load table\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\populate the load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\populate the load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\populate the load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\populate the load table\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\populate the load table\Destination - encounters_with_time"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - encounters_with_time"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[load].[encounters_with_time]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\populate the load table\Destination - encounters_with_time.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[encounterID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="encounterID"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[encounterID]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encounterID]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[patientID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="patientID"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[patientID]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[patientID]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[doctorID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="doctorID"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[doctorID]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[doctorID]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="date"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[date]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[date]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[startTime]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="startTime"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[startTime]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[startTime]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[endTime]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="endTime"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[endTime]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[endTime]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[encLock]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="encLock"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[encLock]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encLock]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[arrivedTime]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="arrivedTime"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[arrivedTime]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[arrivedTime]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[timeIn]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="timeIn"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[timeIn]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[timeIn]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[timeOut]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="timeOut"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[timeOut]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[timeOut]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[depTime]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="depTime"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[depTime]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[depTime]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[dateIn]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="dateIn"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[dateIn]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[dateIn]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[dateOut]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="dateOut"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[dateOut]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[dateOut]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[notesDoneTime]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="notesDoneTime"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[notesDoneTime]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[notesDoneTime]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[VisitType]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="VisitType"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[VisitType]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[VisitType]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[STATUS]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="STATUS"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[STATUS]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[STATUS]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[deleteFlag]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="deleteFlag"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[deleteFlag]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[deleteFlag]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[encType]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="encType"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[encType]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encType]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[facilityId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="facilityId"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[facilityId]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[facilityId]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[POS]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="POS"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[POS]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[POS]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[ClaimReq]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ClaimReq"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[ClaimReq]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[ClaimReq]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[VisitTypeOverriden]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="VisitTypeOverriden"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[VisitTypeOverriden]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[VisitTypeOverriden]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[ResourceId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ResourceId"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[ResourceId]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[ResourceId]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[visittypeid]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="visittypeid"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[visittypeid]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[visittypeid]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[visitstscodeid]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="visitstscodeid"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[visitstscodeid]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[visitstscodeid]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[FileName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="FileName"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[FileName]"
+                      lineageId="Package\populate the load table\Derived Column.Outputs[Derived Column Output].Columns[FileName]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[DateInserted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateInserted"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[DateInserted]"
+                      lineageId="Package\populate the load table\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" />
+                    <inputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].Columns[modifiedDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="modifiedDate"
+                      externalMetadataColumnId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[modifiedDate]"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[modifiedDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[encounterID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encounterID" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[patientID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="patientID" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[doctorID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="doctorID" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="date" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[startTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="startTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[endTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="endTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[encLock]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encLock" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[arrivedTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrivedTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[timeIn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="timeIn" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[timeOut]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="timeOut" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[depTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="depTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[dateIn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="dateIn" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[dateOut]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="dateOut" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[notesDoneTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="notesDoneTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[VisitType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="VisitType" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[STATUS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="STATUS" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[deleteFlag]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="deleteFlag" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[encType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encType" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[facilityId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="facilityId" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[POS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="POS" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[ClaimReq]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ClaimReq" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[VisitTypeOverriden]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="VisitTypeOverriden" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[ResourceId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ResourceId" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[visittypeid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="visittypeid" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[visitstscodeid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="visitstscodeid" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[FileName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="FileName" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[DateInserted]"
+                      dataType="dbDate"
+                      name="DateInserted" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input].ExternalColumns[modifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="modifiedDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\populate the load table\Destination - encounters_with_time.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\populate the load table\Destination - encounters_with_time.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\populate the load table\Destination - encounters_with_time.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\populate the load table\Destination - encounters_with_time.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\populate the load table\Source - encounters_with_time_csv"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source - encounters_with_time_csv"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\populate the load table\Source - encounters_with_time_csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionFlatFile]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionFlatFile]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encounterID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[encounterID]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encounterID]"
+                      name="encounterID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[patientID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[patientID]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[patientID]"
+                      name="patientID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[doctorID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[doctorID]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[doctorID]"
+                      name="doctorID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[date]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[date]"
+                      name="date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[startTime]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[startTime]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[startTime]"
+                      name="startTime"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[endTime]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[endTime]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[endTime]"
+                      name="endTime"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encLock]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[encLock]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encLock]"
+                      name="encLock"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[arrivedTime]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[arrivedTime]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[arrivedTime]"
+                      name="arrivedTime"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[timeIn]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[timeIn]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[timeIn]"
+                      name="timeIn"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[timeOut]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[timeOut]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[timeOut]"
+                      name="timeOut"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[depTime]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[depTime]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[depTime]"
+                      name="depTime"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[dateIn]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[dateIn]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[dateIn]"
+                      name="dateIn"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[dateOut]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[dateOut]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[dateOut]"
+                      name="dateOut"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[notesDoneTime]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[notesDoneTime]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[notesDoneTime]"
+                      name="notesDoneTime"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[VisitType]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[VisitType]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[VisitType]"
+                      name="VisitType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[STATUS]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[STATUS]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[STATUS]"
+                      name="STATUS"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[deleteFlag]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[deleteFlag]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[deleteFlag]"
+                      name="deleteFlag"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encType]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[encType]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[encType]"
+                      name="encType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[facilityId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[facilityId]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[facilityId]"
+                      name="facilityId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[POS]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[POS]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[POS]"
+                      name="POS"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[ClaimReq]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[ClaimReq]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[ClaimReq]"
+                      name="ClaimReq"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[VisitTypeOverriden]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[VisitTypeOverriden]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[VisitTypeOverriden]"
+                      name="VisitTypeOverriden"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[ResourceId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[ResourceId]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[ResourceId]"
+                      name="ResourceId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[visittypeid]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[visittypeid]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[visittypeid]"
+                      name="visittypeid"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[visitstscodeid]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[visitstscodeid]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[visitstscodeid]"
+                      name="visitstscodeid"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[modifiedDate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[modifiedDate]"
+                      length="50"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].Columns[modifiedDate]"
+                      name="modifiedDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[encounterID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encounterID" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[patientID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="patientID" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[doctorID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="doctorID" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="date" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[startTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="startTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[endTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="endTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[encLock]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encLock" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[arrivedTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrivedTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[timeIn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="timeIn" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[timeOut]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="timeOut" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[depTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="depTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[dateIn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="dateIn" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[dateOut]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="dateOut" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[notesDoneTime]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="notesDoneTime" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[VisitType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="VisitType" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[STATUS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="STATUS" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[deleteFlag]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="deleteFlag" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[encType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="encType" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[facilityId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="facilityId" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[POS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="POS" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[ClaimReq]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ClaimReq" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[VisitTypeOverriden]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="VisitTypeOverriden" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[ResourceId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ResourceId" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[visittypeid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="visittypeid" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[visitstscodeid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="visitstscodeid" />
+                    <externalMetadataColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output].ExternalColumns[modifiedDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="modifiedDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\populate the load table.Paths[Derived Column Output]"
+              endId="Package\populate the load table\Destination - encounters_with_time.Inputs[Destination Input]"
+              name="Derived Column Output"
+              startId="Package\populate the load table\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\populate the load table.Paths[Flat File Source Output]"
+              endId="Package\populate the load table\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\populate the load table\Source - encounters_with_time_csv.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Prepare the load table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Disabled="True"
+      DTS:DTSID="{B3EEAA32-E36B-467E-BC8C-815493A26655}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Prepare the load table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{74CDFAEA-123F-40B3-8969-B24E352BE484}"
+          SQLTask:SqlStatementSource="IF OBJECT_ID('[Dent].[Load].[encounters_with_time]') IS NULL &#xA;BEGIN&#xA;CREATE TABLE [load].[encounters_with_time](&#xA;&#x9;[encounterID] [varchar](50) NULL,&#xA;&#x9;[patientID] [varchar](50) NULL,&#xA;&#x9;[doctorID] [varchar](50) NULL,&#xA;&#x9;[date] [varchar](50) NULL,&#xA;&#x9;[startTime] [varchar](50) NULL,&#xA;&#x9;[endTime] [varchar](50) NULL,&#xA;&#x9;[encLock] [varchar](50) NULL,&#xA;&#x9;[arrivedTime] [varchar](50) NULL,&#xA;&#x9;[timeIn] [varchar](50) NULL,&#xA;&#x9;[timeOut] [varchar](50) NULL,&#xA;&#x9;[depTime] [varchar](50) NULL,&#xA;&#x9;[dateIn] [varchar](50) NULL,&#xA;&#x9;[dateOut] [varchar](50) NULL,&#xA;&#x9;[notesDoneTime] [varchar](50) NULL,&#xA;&#x9;[VisitType] [varchar](50) NULL,&#xA;&#x9;[STATUS] [varchar](50) NULL,&#xA;&#x9;[deleteFlag] [varchar](50) NULL,&#xA;&#x9;[encType] [varchar](50) NULL,&#xA;&#x9;[facilityId] [varchar](50) NULL,&#xA;&#x9;[POS] [varchar](50) NULL,&#xA;&#x9;[ClaimReq] [varchar](50) NULL,&#xA;&#x9;[VisitTypeOverriden] [varchar](50) NULL,&#xA;&#x9;[ResourceId] [varchar](50) NULL,&#xA;&#x9;[visittypeid] [varchar](50) NULL,&#xA;&#x9;[visitstscodeid] [varchar](50) NULL,&#xA;&#x9;[FileName] [varchar](50) NULL,&#xA;&#x9;[DateInserted] [date] NULL&#xA;) ON [PRIMARY]&#xA;END&#xA;ELSE&#xA;BEGIN&#xA;TRUNCATE TABLE [Dent].[Load].[encounters_with_time]&#xA;END" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B129F960-8CC4-4BDD-AD81-38B7DD1ACD1E}"
+      DTS:From="Package\populate the load table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\populate the fact table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D78AA101-AF0E-415F-A09D-B3E86A45E03A}"
+      DTS:From="Package\populate the fact table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Insert new into EKey" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{00ABD491-814B-4533-B308-32204CA8C28C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{00ABD491-814B-4533-B308-32204CA8C28C}"
+      DTS:From="Package\Prepare the load table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{00ABD491-814B-4533-B308-32204CA8C28C}"
+      DTS:To="Package\populate the load table" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Insert new into EKey"
+          TopLeft="27,341" />
+        <NodeLayout
+          Size="185,42"
+          Id="Package\populate the fact table"
+          TopLeft="19,225" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\populate the load table"
+          TopLeft="20.5,107.5" />
+        <NodeLayout
+          Size="183,42"
+          Id="Package\Prepare the load table"
+          TopLeft="18.5,5.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="113,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,75.5"
+              Start="0,0"
+              End="0,68">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="113.5,267">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74"
+              Start="0,0"
+              End="0,66.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,66.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{00ABD491-814B-4533-B308-32204CA8C28C\}]"
+          TopLeft="112.25,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\populate the load table">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\populate the load table\Derived Column"
+          TopLeft="100,100" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\populate the load table\Source - encounters_with_time_csv"
+          TopLeft="56.5,12.5" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\populate the load table\Destination - encounters_with_time"
+          TopLeft="48.5,205.5" />
+        <EdgeLayout
+          Id="Package\populate the load table.Paths[Flat File Source Output]"
+          TopLeft="178.25,54.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.5"
+              Start="0,0"
+              End="0,38">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\populate the load table.Paths[Derived Column Output]"
+          TopLeft="174.25,142">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63.5"
+              Start="0,0"
+              End="0,56">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,56" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\populate the load table\Destination - encounters_with_time">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
