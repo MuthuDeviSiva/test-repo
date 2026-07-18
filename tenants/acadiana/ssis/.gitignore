@@ -1,0 +1,41 @@
+# SSIS build output
+bin/
+obj/
+*.ispac
+
+# Visual Studio and user-specific state
+.vs/
+*.dtproj.user
+*.database
+*.suo
+*.user
+
+# Local configuration and secrets
+.env
+.env.*
+*.local
+
+# Runtime data and database files (may contain PHI or other sensitive data)
+*.csv
+*.tsv
+*.txt
+*.dat
+*.xls
+*.xlsx
+*.bak
+*.mdf
+*.ldf
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+~$*
+
+# Operating-system and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.swo
+
