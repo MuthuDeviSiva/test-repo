@@ -1,0 +1,33 @@
+# =============================================================
+# SSIS Project .gitignore — HIPAA compliance
+# Build artifacts and user-local files may contain UNENCRYPTED
+# connection strings, endpoints, and credentials. Never commit.
+# =============================================================
+
+# SSIS build output (contains resolved/unencrypted parameter values)
+bin/
+obj/
+
+# Deployment bundles (contain embedded package copies + parameter values)
+*.ispac
+
+# Per-user Visual Studio settings (contains last-used server names, user config)
+*.dtproj.user
+*.database
+*.suo
+*.user
+
+# Visual Studio local state
+.vs/
+
+# SQL Server / SSDT artifacts
+*.dbmdl
+*.jfm
+
+# Local environment/config files (if ever added)
+*.env
+*.env.local
+
+# OS cruft
+Thumbs.db
+.DS_Store
