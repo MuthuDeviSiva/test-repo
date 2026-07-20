@@ -1,4 +1,4 @@
-﻿<?xml version="1.0"?>
+<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="5/12/2026 10:03:07 AM"
@@ -13,7 +13,7 @@
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
   DTS:VersionBuild="15"
-  DTS:VersionGUID="{EDCE30D8-DDB7-48F1-88B2-0ED43E8F2FB7}">
+  DTS:VersionGUID="{549417D9-C6B0-4994-BB8E-4EB0B3609DAD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -34,11 +34,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL19.1;Persist Security Info=True;Application Name=SSIS-Budget-{BAC67E1A-CEB3-4F62-8D35-B097EC924783}DestinationConnectionOLEDB;">
-          <DTS:Password
-            DTS:Name="Password"
-            Sensitive="1"></DTS:Password>
-        </DTS:ConnectionManager>
+          DTS:ConnectionString="Data Source=;User ID=;Initial Catalog=;Provider=MSOLEDBSQL19.1;Persist Security Info=True;Application Name=SSIS-Budget-{BAC67E1A-CEB3-4F62-8D35-B097EC924783}DestinationConnectionOLEDB;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
