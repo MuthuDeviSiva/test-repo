@@ -1,0 +1,13 @@
+bin/
+obj/
+*.ispac
+*.dtproj.user
+*.database
+*.suo
+*.user
+.vs/
+*.env
+*.env.*
+*.log
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="10/13/2025 11:13:13 PM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="ETL-WORKSTATION" DTS:CreatorName="ETL Developer" DTS:DelayValidation="True" DTS:DTSID="{7A69DFA0-D094-4E1B-85C8-DD4E80035CE6}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="1033" DTS:ObjectName="Population_View_Report" DTS:PackageType="5" DTS:ProtectionLevel="0" DTS:VersionBuild="11" DTS:VersionGUID="{5B469FEF-C787-4F81-8246-6E4A67F4CFAF}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]" DTS:CreationName="OLEDB" DTS:DTSID="{D37907DD-C1A2-45E1-9855-BB1BF69E9642}" DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:PropertyExpression DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression><DTS:PropertyExpression DTS:Name="UserName">@[$Project::UserName]</DTS:PropertyExpression><DTS:PropertyExpression DTS:Name="Password">@[$Project::Password]</DTS:PropertyExpression><DTS:PropertyExpression DTS:Name="InitialCatalog">@[$Project::InitialCatalog]</DTS:PropertyExpression><DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]" DTS:CreationName="FLATFILE" DTS:DTSID="{84894ED5-22DE-4E82-A9BC-7184D53F3D73}" DTS:ObjectName="Flat File Connection Manager">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">@[User::FileLocation]+ @[User::FileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:ColumnNamesInFirstDataRow="True" DTS:RowDelimiter="" DTS:TextQualifier="_x003C_none_x003E_" DTS:CodePage="1252" DTS:ConnectionString="">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ClinicKey" DTS:DTSID="{79C8751D-1B51-4352-9BC8-3E603A26AD0A}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ClinicBranchKey" DTS:DTSID="{A21BD4C6-B49F-43BB-A99D-CE5266A02D7B}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ClinicName" DTS:DTSID="{D2522D11-065A-4715-A583-925B14A7A58C}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ClinicBranchName" DTS:DTSID="{D37B296E-14AD-4270-A64B-0EC68E437FED}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="PatientKey" DTS:DTSID="{502CE8D8-0DDA-4556-888C-F63DED005B84}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="FirstName" DTS:DTSID="{6E1F1FFD-26F1-4EB5-B84F-F25858FBB540}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="LastName" DTS:DTSID="{615526A5-32DD-4C32-B1DA-B75ABA9C2A70}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="HospitalizationRisk" DTS:DTSID="{A7B13109-A0F7-401A-A571-4779009E8735}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="HospitalizationStratification" DTS:DTSID="{5DB4AEE3-DE03-49A5-B2C9-AAA8ED26ED61}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ChangeInHospitalizationRisk" DTS:DTSID="{7E923721-D876-40E7-B682-AAADAEBDC1AE}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="PrimaryDx" DTS:DTSID="{0CB7A5DA-91B6-4C80-BCA5-37EEB460F9D1}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="PDGMClinicalGroup" DTS:DTSID="{3683F571-8D20-4B35-A929-A4DD2E5B73A9}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ComorbidityLevel" DTS:DTSID="{4307AF5A-256C-4260-B324-D4686394A7D1}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ComorbidityCategory" DTS:DTSID="{C728ED0E-8220-4FFC-96F4-76F6C9101ACE}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ReferralType" DTS:DTSID="{095D6377-2541-4894-8C26-5472BF4E9B13}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="HospiceSuitability" DTS:DTSID="{F67E8F58-F88D-4B15-9BFE-0070EDF7D886}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="In-PersonVisits" DTS:DTSID="{DD752FFA-1B55-4168-B0A5-841ED2263ED7}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="InPersonVisitsCompleted" DTS:DTSID="{53986948-A6EE-496E-ADDF-10499F342CFA}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="VirtualVisitsScheduled" DTS:DTSID="{9A9C873E-95F7-4C58-9DEE-70C07EDE9C91}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="VirtualVisitsCompleted" DTS:DTSID="{621899FC-E71C-4FEA-B56D-7883E94EEE33}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="PDGMMedian" DTS:DTSID="{4998CC34-4BDA-4F8D-B18F-EC6486C8E4F0}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="5000" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="UtilizationAssessment" DTS:DTSID="{BF27872B-EB76-42E9-805A-90E23AD63C74}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="EpisodeStartDate" DTS:DTSID="{BCD1EE49-C475-4CD6-A90E-DCABDD579060}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="EpisodeEndDate" DTS:DTSID="{345245B9-3EC7-4DC3-966E-744C7D646CF3}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="LupaVisitsCompleted" DTS:DTSID="{4DA6935A-80E5-4203-9BDA-AB891B7B621E}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="LupaThreshold" DTS:DTSID="{3E5C8C12-6DD6-44A9-A137-42007F521522}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="LupaThresholdMet" DTS:DTSID="{B0333CC8-31AB-4420-9DAE-13CB8E3C8982}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="LupaAtRisk" DTS:DTSID="{9F03F9A1-EA70-4BB2-BD76-1FFE067CFBBD}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ClinicalCareManager" DTS:DTSID="{90C2E78F-C668-4293-828E-4E940AB926A7}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="CaseManager" DTS:DTSID="{E3F35C41-6623-458C-886F-43CC9195FE94}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="Insurance" DTS:DTSID="{FD7B4F0A-6A8C-4C0D-86D7-20C25EF00775}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="PrimaryClinician" DTS:DTSID="{24907F53-4561-44CE-AA09-B1E3CC3320B7}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ReferralSource" DTS:DTSID="{1187A23E-896F-44CA-8FCF-84DC84DC71AC}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x007C_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="ReferringPhysician" DTS:DTSID="{194E9F9D-189D-4D91-B020-325838C3643B}" DTS:CreationName="" />
+            <DTS:FlatFileColumn DTS:ColumnType="Delimited" DTS:ColumnDelimiter="_x000D__x000A_" DTS:MaximumWidth="500" DTS:DataType="129" DTS:TextQualified="True" DTS:ObjectName="MRN" DTS:DTSID="{8C5DA566-840C-4688-AC03-AF69633CC5C4}" DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter DTS:CreationName="" DTS:DataType="8" DTS:DTSID="{B737580E-3AC3-4B5B-B255-8FA3903F5C03}" DTS:ObjectName="p_FileName">
+      <DTS:Property DTS:DataType="8" DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter DTS:CreationName="" DTS:DataType="8" DTS:DTSID="{88332B39-DDCC-4488-9688-A6AEE40B0F5D}" DTS:ObjectName="p_FilePath">
+      <DTS:Property DTS:DataType="8" DTS:Name="ParameterValue" xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{93CA74EB-4C21-442B-B038-2E90A6B4954A}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="FileName" DTS:EvaluateAsExpression="True" DTS:Expression="@[$Package::p_FileName]">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{1C3B45F7-CFAE-4D46-8EEA-653BF1F4C67D}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="FileLocation" DTS:EvaluateAsExpression="True" DTS:Expression="@[$Package::p_FilePath]">
+      <DTS:VariableValue DTS:DataType="8" xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Data Flow Task" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:Description="Data Flow Task" DTS:DTSID="{748F90C7-2C58-4958-818A-F1446C99A9BA}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Data Flow Task" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Data Flow Task\Derived Column" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column." name="Derived Column" usesDispositions="true">
+              <inputs>
+                <input refId="Package\Data Flow Task\Derived Column.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\Data Flow Task\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[FileName]" codePage="1252" dataType="str" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" length="150" lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[FileName]" name="FileName" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">@[User::FileName]</property>
+                        <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">@[User::FileName]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" dataType="dbTimeStamp" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" name="DateInserted" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">[GETDATE]()</property>
+                        <property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\Data Flow Task\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Data Flow Task\Flat File Source" componentClassID="Microsoft.FlatFileSource" contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Flat File Source" localeId="1033" name="Flat File Source" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" description="Specifies whether zero-length columns are treated as null." name="RetainNulls">false</property>
+                <property dataType="System.String" description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated." name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection refId="Package\Data Flow Task\Flat File Source.Connections[FlatFileConnection]" connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]" connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]" name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicKey]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicKey]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicKey]" name="ClinicKey" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicBranchKey]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicBranchKey]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicBranchKey]" name="ClinicBranchKey" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicName]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicName]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicName]" name="ClinicName" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicBranchName]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicBranchName]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicBranchName]" name="ClinicBranchName" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PatientKey]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PatientKey]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PatientKey]" name="PatientKey" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[FirstName]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FirstName]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[FirstName]" name="FirstName" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LastName]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LastName]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LastName]" name="LastName" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospitalizationRisk]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HospitalizationRisk]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospitalizationRisk]" name="HospitalizationRisk" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospitalizationStratification]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HospitalizationStratification]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospitalizationStratification]" name="HospitalizationStratification" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ChangeInHospitalizationRisk]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ChangeInHospitalizationRisk]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ChangeInHospitalizationRisk]" name="ChangeInHospitalizationRisk" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PrimaryDx]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PrimaryDx]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PrimaryDx]" name="PrimaryDx" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PDGMClinicalGroup]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PDGMClinicalGroup]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PDGMClinicalGroup]" name="PDGMClinicalGroup" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ComorbidityLevel]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ComorbidityLevel]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ComorbidityLevel]" name="ComorbidityLevel" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ComorbidityCategory]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ComorbidityCategory]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ComorbidityCategory]" name="ComorbidityCategory" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferralType]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ReferralType]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferralType]" name="ReferralType" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospiceSuitability]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HospiceSuitability]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospiceSuitability]" name="HospiceSuitability" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[In-PersonVisits]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[In-PersonVisits]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[In-PersonVisits]" name="In-PersonVisits" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[InPersonVisitsCompleted]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[InPersonVisitsCompleted]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[InPersonVisitsCompleted]" name="InPersonVisitsCompleted" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[VirtualVisitsScheduled]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[VirtualVisitsScheduled]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[VirtualVisitsScheduled]" name="VirtualVisitsScheduled" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[VirtualVisitsCompleted]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[VirtualVisitsCompleted]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[VirtualVisitsCompleted]" name="VirtualVisitsCompleted" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PDGMMedian]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PDGMMedian]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PDGMMedian]" name="PDGMMedian" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[UtilizationAssessment]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[UtilizationAssessment]" length="5000" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[UtilizationAssessment]" name="UtilizationAssessment" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[EpisodeStartDate]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[EpisodeStartDate]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[EpisodeStartDate]" name="EpisodeStartDate" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[EpisodeEndDate]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[EpisodeEndDate]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[EpisodeEndDate]" name="EpisodeEndDate" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaVisitsCompleted]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaVisitsCompleted]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaVisitsCompleted]" name="LupaVisitsCompleted" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaThreshold]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaThreshold]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaThreshold]" name="LupaThreshold" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaThresholdMet]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaThresholdMet]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaThresholdMet]" name="LupaThresholdMet" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaAtRisk]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaAtRisk]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaAtRisk]" name="LupaAtRisk" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicalCareManager]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicalCareManager]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicalCareManager]" name="ClinicalCareManager" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[CaseManager]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CaseManager]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[CaseManager]" name="CaseManager" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[Insurance]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Insurance]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[Insurance]" name="Insurance" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PrimaryClinician]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PrimaryClinician]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PrimaryClinician]" name="PrimaryClinician" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferralSource]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ReferralSource]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferralSource]" name="ReferralSource" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferringPhysician]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ReferringPhysician]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferringPhysician]" name="ReferringPhysician" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[MRN]" codePage="1252" dataType="str" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[MRN]" length="500" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[MRN]" name="MRN" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property dataType="System.Boolean" description="Indicates whether the column uses the faster, locale-neutral parsing routines." name="FastParse">false</property>
+                        <property dataType="System.Boolean" description="Indicates whether the data is in binary format." name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicKey]" codePage="1252" dataType="str" length="500" name="ClinicKey" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicBranchKey]" codePage="1252" dataType="str" length="500" name="ClinicBranchKey" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicName]" codePage="1252" dataType="str" length="500" name="ClinicName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicBranchName]" codePage="1252" dataType="str" length="500" name="ClinicBranchName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PatientKey]" codePage="1252" dataType="str" length="500" name="PatientKey" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FirstName]" codePage="1252" dataType="str" length="500" name="FirstName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LastName]" codePage="1252" dataType="str" length="500" name="LastName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HospitalizationRisk]" codePage="1252" dataType="str" length="500" name="HospitalizationRisk" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HospitalizationStratification]" codePage="1252" dataType="str" length="500" name="HospitalizationStratification" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ChangeInHospitalizationRisk]" codePage="1252" dataType="str" length="500" name="ChangeInHospitalizationRisk" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PrimaryDx]" codePage="1252" dataType="str" length="500" name="PrimaryDx" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PDGMClinicalGroup]" codePage="1252" dataType="str" length="500" name="PDGMClinicalGroup" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ComorbidityLevel]" codePage="1252" dataType="str" length="500" name="ComorbidityLevel" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ComorbidityCategory]" codePage="1252" dataType="str" length="500" name="ComorbidityCategory" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ReferralType]" codePage="1252" dataType="str" length="500" name="ReferralType" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HospiceSuitability]" codePage="1252" dataType="str" length="500" name="HospiceSuitability" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[In-PersonVisits]" codePage="1252" dataType="str" length="500" name="In-PersonVisits" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[InPersonVisitsCompleted]" codePage="1252" dataType="str" length="500" name="InPersonVisitsCompleted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[VirtualVisitsScheduled]" codePage="1252" dataType="str" length="500" name="VirtualVisitsScheduled" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[VirtualVisitsCompleted]" codePage="1252" dataType="str" length="500" name="VirtualVisitsCompleted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PDGMMedian]" codePage="1252" dataType="str" length="500" name="PDGMMedian" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[UtilizationAssessment]" codePage="1252" dataType="str" length="5000" name="UtilizationAssessment" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[EpisodeStartDate]" codePage="1252" dataType="str" length="500" name="EpisodeStartDate" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[EpisodeEndDate]" codePage="1252" dataType="str" length="500" name="EpisodeEndDate" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaVisitsCompleted]" codePage="1252" dataType="str" length="500" name="LupaVisitsCompleted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaThreshold]" codePage="1252" dataType="str" length="500" name="LupaThreshold" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaThresholdMet]" codePage="1252" dataType="str" length="500" name="LupaThresholdMet" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[LupaAtRisk]" codePage="1252" dataType="str" length="500" name="LupaAtRisk" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ClinicalCareManager]" codePage="1252" dataType="str" length="500" name="ClinicalCareManager" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CaseManager]" codePage="1252" dataType="str" length="500" name="CaseManager" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Insurance]" codePage="1252" dataType="str" length="500" name="Insurance" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PrimaryClinician]" codePage="1252" dataType="str" length="500" name="PrimaryClinician" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ReferralSource]" codePage="1252" dataType="str" length="500" name="ReferralSource" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ReferringPhysician]" codePage="1252" dataType="str" length="500" name="ReferringPhysician" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[MRN]" codePage="1252" dataType="str" length="500" name="MRN" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output]" isErrorOut="true" name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" codePage="1252" dataType="text" description="Flat File Source Error Output Column" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" />
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Data Flow Task\OLE DB Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="OLE DB Destination" usesDispositions="true" version="4" validateExternalMetadata="False">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[raw].[PopulationViewReport]</property>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">true</property>
+                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                
+              </properties>
+              <connections>
+                <connection refId="Package\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]" connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ClinicKey]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ClinicKey" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicKey]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicKey]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ClinicBranchKey]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ClinicBranchKey" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicBranchKey]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicBranchKey]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ClinicName]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ClinicName" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicName]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicName]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ClinicBranchName]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ClinicBranchName" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicBranchName]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicBranchName]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PatientKey]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="PatientKey" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientKey]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PatientKey]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FirstName]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="FirstName" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[FirstName]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LastName]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="LastName" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LastName]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HospitalizationRisk]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="HospitalizationRisk" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HospitalizationRisk]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospitalizationRisk]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HospitalizationStratification]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="HospitalizationStratification" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HospitalizationStratification]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospitalizationStratification]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ChangeInHospitalizationRisk]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ChangeInHospitalizationRisk" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ChangeInHospitalizationRisk]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ChangeInHospitalizationRisk]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PrimaryDx]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="PrimaryDx" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrimaryDx]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PrimaryDx]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PDGMClinicalGroup]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="PDGMClinicalGroup" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PDGMClinicalGroup]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PDGMClinicalGroup]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ComorbidityLevel]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ComorbidityLevel" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ComorbidityLevel]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ComorbidityLevel]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ComorbidityCategory]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ComorbidityCategory" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ComorbidityCategory]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ComorbidityCategory]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ReferralType]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ReferralType" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferralType]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferralType]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HospiceSuitability]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="HospiceSuitability" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HospiceSuitability]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HospiceSuitability]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[In-PersonVisits]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="In-PersonVisits" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[In-PersonVisits]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[In-PersonVisits]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InPersonVisitsCompleted]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="InPersonVisitsCompleted" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InPersonVisitsCompleted]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[InPersonVisitsCompleted]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[VirtualVisitsScheduled]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="VirtualVisitsScheduled" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VirtualVisitsScheduled]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[VirtualVisitsScheduled]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[VirtualVisitsCompleted]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="VirtualVisitsCompleted" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VirtualVisitsCompleted]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[VirtualVisitsCompleted]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PDGMMedian]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="PDGMMedian" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PDGMMedian]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PDGMMedian]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UtilizationAssessment]" cachedCodepage="1252" cachedDataType="str" cachedLength="5000" cachedName="UtilizationAssessment" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UtilizationAssessment]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[UtilizationAssessment]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EpisodeStartDate]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="EpisodeStartDate" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EpisodeStartDate]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[EpisodeStartDate]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EpisodeEndDate]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="EpisodeEndDate" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EpisodeEndDate]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[EpisodeEndDate]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LupaVisitsCompleted]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="LupaVisitsCompleted" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaVisitsCompleted]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaVisitsCompleted]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LupaThreshold]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="LupaThreshold" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaThreshold]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaThreshold]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LupaThresholdMet]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="LupaThresholdMet" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaThresholdMet]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaThresholdMet]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LupaAtRisk]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="LupaAtRisk" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaAtRisk]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[LupaAtRisk]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ClinicalCareManager]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ClinicalCareManager" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicalCareManager]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ClinicalCareManager]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CaseManager]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="CaseManager" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CaseManager]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[CaseManager]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Insurance]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="Insurance" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Insurance]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[Insurance]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PrimaryClinician]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="PrimaryClinician" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrimaryClinician]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[PrimaryClinician]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ReferralSource]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ReferralSource" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferralSource]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferralSource]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ReferringPhysician]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ReferringPhysician" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferringPhysician]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ReferringPhysician]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MRN]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="MRN" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MRN]" lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[MRN]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FileName]" cachedCodepage="1252" cachedDataType="str" cachedLength="150" cachedName="FileName" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FileName]" lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[FileName]" />
+                    <inputColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateInserted]" cachedDataType="dbTimeStamp" cachedName="DateInserted" externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateInserted]" lineageId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[DateInserted]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicKey]" codePage="1252" dataType="str" length="500" name="ClinicKey" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicBranchKey]" codePage="1252" dataType="str" length="500" name="ClinicBranchKey" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicName]" codePage="1252" dataType="str" length="500" name="ClinicName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicBranchName]" codePage="1252" dataType="str" length="500" name="ClinicBranchName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PatientKey]" codePage="1252" dataType="str" length="500" name="PatientKey" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]" codePage="1252" dataType="str" length="500" name="FirstName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]" codePage="1252" dataType="str" length="500" name="LastName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HospitalizationRisk]" codePage="1252" dataType="str" length="500" name="HospitalizationRisk" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HospitalizationStratification]" codePage="1252" dataType="str" length="500" name="HospitalizationStratification" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ChangeInHospitalizationRisk]" codePage="1252" dataType="str" length="500" name="ChangeInHospitalizationRisk" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrimaryDx]" codePage="1252" dataType="str" length="500" name="PrimaryDx" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PDGMClinicalGroup]" codePage="1252" dataType="str" length="500" name="PDGMClinicalGroup" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ComorbidityLevel]" codePage="1252" dataType="str" length="500" name="ComorbidityLevel" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ComorbidityCategory]" codePage="1252" dataType="str" length="500" name="ComorbidityCategory" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferralType]" codePage="1252" dataType="str" length="500" name="ReferralType" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HospiceSuitability]" codePage="1252" dataType="str" length="500" name="HospiceSuitability" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[In-PersonVisits]" codePage="1252" dataType="str" length="500" name="In-PersonVisits" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InPersonVisitsCompleted]" codePage="1252" dataType="str" length="500" name="InPersonVisitsCompleted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VirtualVisitsScheduled]" codePage="1252" dataType="str" length="500" name="VirtualVisitsScheduled" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VirtualVisitsCompleted]" codePage="1252" dataType="str" length="500" name="VirtualVisitsCompleted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PDGMMedian]" codePage="1252" dataType="str" length="500" name="PDGMMedian" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UtilizationAssessment]" codePage="1252" dataType="str" length="500" name="UtilizationAssessment" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EpisodeStartDate]" codePage="1252" dataType="str" length="500" name="EpisodeStartDate" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EpisodeEndDate]" codePage="1252" dataType="str" length="500" name="EpisodeEndDate" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaVisitsCompleted]" codePage="1252" dataType="str" length="500" name="LupaVisitsCompleted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaThreshold]" codePage="1252" dataType="str" length="500" name="LupaThreshold" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaThresholdMet]" codePage="1252" dataType="str" length="500" name="LupaThresholdMet" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LupaAtRisk]" codePage="1252" dataType="str" length="500" name="LupaAtRisk" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClinicalCareManager]" codePage="1252" dataType="str" length="500" name="ClinicalCareManager" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CaseManager]" codePage="1252" dataType="str" length="500" name="CaseManager" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Insurance]" codePage="1252" dataType="str" length="500" name="Insurance" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrimaryClinician]" codePage="1252" dataType="str" length="500" name="PrimaryClinician" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferralSource]" codePage="1252" dataType="str" length="500" name="ReferralSource" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReferringPhysician]" codePage="1252" dataType="str" length="500" name="ReferringPhysician" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MRN]" codePage="1252" dataType="str" length="500" name="MRN" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FileName]" codePage="1252" dataType="str" length="150" name="FileName" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateInserted]" dataType="dbTimeStamp" name="DateInserted" />
+                    <externalMetadataColumn refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RecordID]" dataType="i4" name="RecordID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Data Flow Task.Paths[Derived Column Output]" endId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]" name="Derived Column Output" startId="Package\Data Flow Task\Derived Column.Outputs[Derived Column Output]" />
+            <path refId="Package\Data Flow Task.Paths[Flat File Source Output]" endId="Package\Data Flow Task\Derived Column.Inputs[Derived Column Input]" name="Flat File Source Output" startId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Execute SQL Task" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DelayValidation="True" DTS:Description="Execute SQL Task" DTS:DTSID="{8277A893-9A39-4730-A25A-781557413B42}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Execute SQL Task" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{D37907DD-C1A2-45E1-9855-BB1BF69E9642}" SQLTask:SqlStatementSource="USE [HCS Wellsky]&#xA;&#xA;TRUNCATE TABLE raw.[PopulationViewReport]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Execute SQL Task 1" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DelayValidation="True" DTS:Description="Execute SQL Task" DTS:DTSID="{b88b6a7c-d0e4-475d-9303-03bf6ba9f409}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Execute SQL Task 1" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{D37907DD-C1A2-45E1-9855-BB1BF69E9642}" SQLTask:SqlStatementSource="USE [HCS Wellsky]&#xA;&#xA;exec dbo.uspLoadPopulationViewReport&#xA;exec dbo.uspStgPopulationViewReport&#xA;exec dbo.uspFactPopulationViewReport" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{5C7BEE0F-39CE-4867-A1FB-C311126419ED}" DTS:From="Package\Execute SQL Task" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Data Flow Task" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{B9711057-0A95-4E0A-94DC-60D62FD3FC2F}" DTS:From="Package\Data Flow Task" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\Execute SQL Task 1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155,42"
+          Id="Package\Data Flow Task"
+          TopLeft="245,119" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Execute SQL Task"
+          TopLeft="91,50" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Execute SQL Task 1"
+          TopLeft="91,221" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="176,92">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="146.5,27"
+              Start="0,0"
+              End="146.5,19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.5"
+                    Point2="0,13.5"
+                    Point3="4,13.5" />
+                  <mssgle:LineSegment
+                    End="142.5,13.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="142.5,13.5"
+                    Point2="146.5,13.5"
+                    Point3="146.5,17.5" />
+                  <mssgle:LineSegment
+                    End="146.5,19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="322.5,161">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-146.5,60"
+              Start="0,0"
+              End="-146.5,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-142.5,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-142.5,30"
+                    Point2="-146.5,30"
+                    Point3="-146.5,34" />
+                  <mssgle:LineSegment
+                    End="-146.5,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Data Flow Task\Derived Column"
+          TopLeft="484,268" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Data Flow Task\OLE DB Destination"
+          TopLeft="610,406" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Data Flow Task\Flat File Source"
+          TopLeft="380,139" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Flat File Source Output]"
+          TopLeft="458,181">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="105,87"
+              Start="0,0"
+              End="105,79.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.5"
+                    Point2="0,43.5"
+                    Point3="4,43.5" />
+                  <mssgle:LineSegment
+                    End="101,43.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="101,43.5"
+                    Point2="105,43.5"
+                    Point3="105,47.5" />
+                  <mssgle:LineSegment
+                    End="105,79.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Derived Column Output]"
+          TopLeft="563,310">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="135.5,96"
+              Start="0,0"
+              End="135.5,88.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,44"
+                    Point2="0,48"
+                    Point3="4,48" />
+                  <mssgle:LineSegment
+                    End="131.5,48" />
+                  <mssgle:CubicBezierSegment
+                    Point1="131.5,48"
+                    Point2="135.5,48"
+                    Point3="135.5,52" />
+                  <mssgle:LineSegment
+                    End="135.5,88.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
